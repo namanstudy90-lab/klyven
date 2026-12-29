@@ -32,13 +32,14 @@ export function SchoolsSection() {
             <span className="text-cyan-400">school software</span>
           </h2>
           <p className="k-body mx-auto mt-6 max-w-2xl">
-            Meet ClassSync, our first education product — turning a teacher&apos;s
+            KLYVEN builds software for schools — from custom campus systems to
+            ClassSync, our first education product that turns a teacher&apos;s
             recorded class into a clear, animated lesson that never wastes a
             day.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/classsync/"
+              href="/schools/"
               className="k-button text-white"
               style={{
                 background: "rgba(0,212,255,0.2)",
@@ -58,7 +59,27 @@ export function SchoolsSection() {
                 useStore.getState().setCursorVariant("default");
               }}
             >
-              Explore ClassSync <span aria-hidden="true">↗</span>
+              Explore For Schools <span aria-hidden="true">↗</span>
+            </Link>
+            <Link
+              href="/classsync/"
+              className="k-button text-cyan-300"
+              style={{
+                background: "rgba(0,212,255,0.08)",
+                border: "1px solid rgba(0,212,255,0.25)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(0,212,255,0.16)";
+                e.currentTarget.style.borderColor = "rgba(0,212,255,0.45)";
+                useStore.getState().setCursorVariant("hover");
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "rgba(0,212,255,0.08)";
+                e.currentTarget.style.borderColor = "rgba(0,212,255,0.25)";
+                useStore.getState().setCursorVariant("default");
+              }}
+            >
+              Explore ClassSync
             </Link>
             <Link
               href="/contact/"

@@ -27,8 +27,8 @@ export default function Home() {
       <div className="relative z-10">
         <HeroSection />
         <ServicesSection />
-        <SchoolsSection />
         <ProductsSection />
+        <SchoolsSection />
         <OpenSourceSection />
         <ResearchSection />
         <BlogSection />
