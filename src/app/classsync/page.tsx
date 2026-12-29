@@ -1,21 +1,42 @@
 import type { Metadata } from "next";
-import { ClassSyncLanding } from "@/components/dom/ClassSyncLanding";
 
 const siteUrl = "https://klyven.qzz.io";
 
 export const metadata: Metadata = {
-  title: "ClassSync — Never lose a lesson again",
+  title: "Classsync by KLYVEN — Teacher absent. Lesson isn't.",
   description:
-    "ClassSync captures a teacher's explanation, turns it into a visual lesson, and gives every student a clear next step.",
+    "When a teacher can't make it, Classsync takes over the smartboard and continues the lesson from the exact point where they left off, in their own teaching style.",
   alternates: { canonical: `${siteUrl}/classsync/` },
   openGraph: {
-    title: "ClassSync — Never lose a lesson again",
-    description: "Turn a teacher's explanation into a visual lesson students can return to.",
+    title: "Classsync by KLYVEN — Teacher absent. Lesson isn't.",
+    description:
+      "When a teacher can't make it, Classsync takes over the smartboard and continues the lesson from the exact point where they left off, in their own teaching style.",
     url: `${siteUrl}/classsync/`,
     type: "website",
   },
 };
 
 export default function ClassSyncPage() {
-  return <ClassSyncLanding />;
+  return (
+    <main
+      style={{
+        position: "fixed",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        background: "#F6F1E7",
+      }}
+    >
+      <iframe
+        src="/classsync-redesign.html"
+        title="Classsync by KLYVEN — Teacher absent. Lesson isn't."
+        style={{
+          display: "block",
+          width: "100%",
+          height: "100%",
+          border: 0,
+        }}
+      />
+    </main>
+  );
 }

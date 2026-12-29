@@ -10,33 +10,28 @@ export function SchoolsSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section
-      id="schools"
-      ref={ref}
-      className="relative w-full min-h-screen flex flex-col items-center justify-center select-none py-24 px-4 overflow-hidden"
-    >
+    <section id="schools" ref={ref} className="k-section">
       <div className="absolute inset-0 bg-gradient-to-b from-[#060914]/40 via-[#060914]/50 to-[#060914]/40" />
-      <div className="relative max-w-3xl w-full px-4 text-center">
+      <div className="k-container text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="text-xs tracking-[0.4em] uppercase text-cyan-400/60">
-            For Schools
-          </span>
-          <div className="mt-3 h-px w-12 mx-auto bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+          <span className="k-eyebrow text-cyan-400/70">For Schools</span>
+          <div className="mt-4 h-px w-14 mx-auto bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
         </motion.div>
         <motion.div
+          className="klyven-card mt-6 rounded-3xl px-9 py-10 md:px-16 md:py-14"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
         >
-          <h2 className="mt-6 text-[clamp(2rem,4vw,3.5rem)] font-extralight tracking-[-0.03em] leading-[1.05] text-white">
+          <h2 className="k-heading mt-0">
             A brighter way to build{" "}
             <span className="text-cyan-400">school software</span>
           </h2>
-          <p className="mt-6 text-sm md:text-base leading-relaxed text-blue-100/70 max-w-xl mx-auto">
+          <p className="k-body mx-auto mt-6 max-w-2xl">
             Meet ClassSync, our first education product — turning a teacher&apos;s
             recorded class into a clear, animated lesson that never wastes a
             day.
@@ -44,7 +39,7 @@ export function SchoolsSection() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/classsync/"
-              className="inline-flex items-center gap-3 text-xs tracking-[0.25em] uppercase py-4 px-8 rounded-full transition-all duration-500 text-white"
+              className="k-button text-white"
               style={{
                 background: "rgba(0,212,255,0.2)",
                 border: "1px solid rgba(0,212,255,0.45)",
@@ -67,8 +62,8 @@ export function SchoolsSection() {
             </Link>
             <Link
               href="/contact/"
-              className="inline-flex items-center text-xs tracking-[0.25em] uppercase py-4 px-8 rounded-full transition-all duration-500 text-blue-100/70"
-              style={{ border: "1px solid rgba(255,255,255,0.12)" }}
+              className="k-button text-blue-100/70"
+              style={{ border: "1px solid rgba(255,255,255,0.14)" }}
               onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
               onMouseLeave={() => useStore.getState().setCursorVariant("default")}
             >

@@ -26,13 +26,13 @@ export function HeroSection() {
           >
             KLYVEN
           </span>
-          <span className="block mt-8 h-px w-20 mx-auto bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
-          <span className="block mt-8 text-sm tracking-[0.45em] uppercase text-white/70">
+          <span className="block h-px w-20 bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
+          <span className="block text-sm tracking-[0.45em] uppercase text-white/70">
             Build the Future
           </span>
         </motion.h1>
         <motion.p
-          className="mt-3 text-[11px] tracking-[0.3em] uppercase text-white/30"
+          className="text-[11px] tracking-[0.3em] uppercase text-white/30"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 1.2, ease: "easeOut" }}
@@ -40,7 +40,7 @@ export function HeroSection() {
           Software · OS · Digital Products
         </motion.p>
         <motion.p
-          className="mt-4 text-[11px] tracking-[0.3em] uppercase text-white/40"
+          className="text-[11px] tracking-[0.3em] uppercase text-white/40"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 1.2, ease: "easeOut" }}
@@ -48,7 +48,7 @@ export function HeroSection() {
           Founded by Naman Sharma &amp; Ayush Mishra
         </motion.p>
         <motion.p
-          className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-blue-100/65"
+          className="max-w-xl text-sm leading-relaxed text-blue-100/65"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.1, duration: 1.2, ease: "easeOut" }}
@@ -60,11 +60,11 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, duration: 1, ease: "easeOut" }}
-          className="mt-14"
+          className="mt-8"
         >
           <Link
             href="/#services"
-            className="px-10 py-4 rounded-full text-xs tracking-[0.3em] uppercase transition-all duration-500"
+            className="inline-flex items-center justify-center px-10 py-4 rounded-full text-xs tracking-[0.3em] uppercase transition-all duration-500"
             style={{
               background: "linear-gradient(135deg, rgba(0,212,255,0.2), rgba(123,47,247,0.2))",
               border: "1px solid rgba(0,212,255,0.35)",
@@ -86,16 +86,16 @@ export function HeroSection() {
             Explore Our World
           </Link>
         </motion.div>
-        <motion.div
-          className="flex flex-col items-center gap-2 mt-20"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: local > 0 ? 0 : 0.7 }}
-          transition={{ duration: 1 }}
-        >
-          <div className="w-px h-12 bg-gradient-to-b from-cyan-400/50 to-transparent" />
-          <span className="text-[10px] tracking-[0.3em] uppercase text-cyan-400/50">Scroll</span>
-        </motion.div>
       </div>
+      <motion.div
+        className="absolute bottom-6 left-0 right-0 flex flex-col items-center gap-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: local > 0 ? 0 : 0.7 }}
+        transition={{ duration: 1 }}
+      >
+        <div className="w-px h-12 bg-gradient-to-b from-cyan-400/50 to-transparent" />
+        <span className="text-[10px] tracking-[0.3em] uppercase text-cyan-400/50">Scroll</span>
+      </motion.div>
     </section>
   );
 }

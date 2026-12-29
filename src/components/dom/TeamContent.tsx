@@ -29,24 +29,21 @@ export function TeamContent() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section ref={ref} className="w-full min-h-screen py-20 md:py-28 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section ref={ref} className="k-section">
+      <div className="k-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span
-            className="text-xs tracking-[0.4em] uppercase"
-            style={{ color: "rgba(0, 212, 255, 0.6)" }}
-          >
+          <span className="k-eyebrow" style={{ color: "rgba(0, 212, 255, 0.7)" }}>
             Founders &amp; Team
           </span>
-          <h1 className="mt-4 text-[clamp(2.5rem,5vw,4rem)] font-extralight tracking-[-0.04em] leading-[1.05] text-white">
+          <h1 className="k-heading">
             Built by <span className="text-cyan-400">Founders</span>
           </h1>
           <div
-            className="my-8 h-px w-24"
+            className="mt-6 h-px w-24"
             style={{
               background:
                 "linear-gradient(to right, rgba(0,212,255,0.4), transparent)",
@@ -62,7 +59,7 @@ export function TeamContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="text-sm md:text-base leading-relaxed text-blue-100/80 max-w-2xl"
+          className="k-body mt-8 max-w-3xl"
         >
           KLYVEN was founded by{" "}
           <strong className="text-white">Naman Sharma</strong> and{" "}
@@ -72,7 +69,7 @@ export function TeamContent() {
           and co-founders to scale what&apos;s next.
         </motion.p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
+        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8">
           {founders.map((founder, i) => (
             <motion.div
               key={founder.name}
@@ -83,29 +80,20 @@ export function TeamContent() {
                 duration: 0.9,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="rounded-3xl p-10 md:p-12 transition-all duration-500"
-              style={{
-                background: "var(--klyven-card-bg)",
-                border: `1px solid ${founder.accent}22`,
-                backdropFilter: "blur(20px)",
-                boxShadow: "var(--klyven-card-shadow)",
-              }}
+              className="klyven-card rounded-3xl p-9 md:p-12"
+              style={{ borderColor: `${founder.accent}22` }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = `${founder.accent}55`;
-                e.currentTarget.style.transform = "translateY(-6px)";
-                e.currentTarget.style.boxShadow = `0 20px 60px -20px ${founder.accent}33`;
                 useStore.getState().setCursorVariant("hover");
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = `${founder.accent}22`;
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "var(--klyven-card-shadow)";
                 useStore.getState().setCursorVariant("default");
               }}
             >
               <div className="flex items-center gap-6">
                 <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-extralight"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-extralight"
                   style={{
                     background: `linear-gradient(135deg, ${founder.accent}33, rgba(123,47,247,0.2))`,
                     border: `1px solid ${founder.accent}55`,
@@ -119,7 +107,7 @@ export function TeamContent() {
                     .join("")}
                 </div>
                 <div>
-                  <h2 className="text-xl tracking-[0.05em] text-white">
+                  <h2 className="text-xl tracking-[0.05em] text-white md:text-2xl">
                     {founder.name}
                   </h2>
                   <span
@@ -130,15 +118,13 @@ export function TeamContent() {
                   </span>
                 </div>
               </div>
-              <p className="mt-7 text-sm md:text-base leading-relaxed text-blue-100/75">
-                {founder.bio}
-              </p>
+              <p className="k-body mt-6">{founder.bio}</p>
               {founder.instagram ? (
                 <a
                   href={founder.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-8 text-[11px] tracking-[0.2em] uppercase py-3 px-6 rounded-full transition-all duration-300"
+                  className="k-button mt-8 text-[11px]"
                   style={{
                     background: `${founder.accent}15`,
                     border: `1px solid ${founder.accent}35`,
@@ -160,7 +146,7 @@ export function TeamContent() {
                 </a>
               ) : (
                 <span
-                  className="inline-block mt-8 text-[11px] tracking-[0.2em] uppercase py-3 px-6 rounded-full"
+                  className="k-button mt-8 text-[11px]"
                   style={{
                     background: "rgba(255,255,255,0.05)",
                     border: "1px solid rgba(255,255,255,0.12)",
@@ -182,22 +168,15 @@ export function TeamContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="rounded-3xl p-10 md:p-12 mt-14"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(0,212,255,0.08), rgba(123,47,247,0.08))",
-            border: "1px solid rgba(0, 212, 255, 0.18)",
-            backdropFilter: "blur(20px)",
-            boxShadow: "var(--klyven-card-shadow)",
-          }}
+          className="klyven-card mt-12 rounded-3xl p-9 md:p-12"
         >
           <p
-            className="text-xs tracking-[0.25em] uppercase"
+            className="k-eyebrow"
             style={{ color: "rgba(0, 212, 255, 0.8)" }}
           >
             We&apos;re hiring
           </p>
-          <p className="mt-4 text-sm md:text-base leading-relaxed text-blue-100/80">
+          <p className="k-body mt-4">
             KLYVEN is growing its leadership. We&apos;re hiring a{" "}
             <strong className="text-white">CEO</strong> and additional{" "}
             <strong className="text-white">co-founders</strong> to help build the

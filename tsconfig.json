@@ -30,5 +30,13 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "classsync", ".venv", "live", "marketing"]
+  "exclude": [
+    "node_modules",
+    "classsync",
+    "classsync-backup-20261219_111209",
+    "classsync-backup-svg-20261221_125724",
+    ".venv",
+    "live",
+    "marketing"
+  ]
 }

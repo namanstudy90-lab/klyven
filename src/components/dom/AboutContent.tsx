@@ -46,24 +46,21 @@ export function AboutContent() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section ref={ref} className="w-full min-h-screen py-20 md:py-28 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section ref={ref} className="k-section">
+      <div className="k-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span
-            className="text-xs tracking-[0.4em] uppercase"
-            style={{ color: "rgba(0, 212, 255, 0.6)" }}
-          >
+          <span className="k-eyebrow" style={{ color: "rgba(0, 212, 255, 0.7)" }}>
             Our Mission
           </span>
-          <h1 className="mt-4 text-[clamp(2.5rem,5vw,4rem)] font-extralight tracking-[-0.04em] leading-[1.05] text-white">
+          <h1 className="k-heading">
             Engineering the <span style={{ color: "#7b2ff7" }}>Future</span>
           </h1>
           <div
-            className="my-8 h-px w-24"
+            className="mt-6 h-px w-24"
             style={{
               background:
                 "linear-gradient(to right, rgba(123,47,247,0.4), transparent)",
@@ -79,7 +76,7 @@ export function AboutContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="text-sm md:text-base leading-relaxed text-blue-100/80 max-w-2xl"
+          className="k-body mt-8 max-w-3xl"
         >
           KLYVEN was founded by{" "}
           <Link href="/team" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300">
@@ -103,19 +100,13 @@ export function AboutContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="rounded-3xl p-10 md:p-12 mt-14"
-          style={{
-            background: "var(--klyven-card-bg)",
-            border: "1px solid var(--klyven-card-border)",
-            backdropFilter: "blur(20px)",
-            boxShadow: "var(--klyven-card-shadow)",
-          }}
+          className="klyven-card mt-12 rounded-3xl p-9 md:p-12"
         >
-          <h2 className="text-xl font-extralight tracking-[-0.02em] text-white">
+          <h2 className="text-xl font-extralight tracking-[-0.02em] text-white md:text-2xl">
             Open Source <span style={{ color: "#00d4ff" }}>&amp;</span>{" "}
             Commercial
           </h2>
-          <p className="mt-4 text-sm md:text-base leading-relaxed text-blue-100/80">
+          <p className="k-body mt-4">
             We&apos;re not purely non-profit, and not purely closed. KLYVEN
             strikes a deliberate balance: our{" "}
             <strong className="text-white">tools, libraries, and frameworks</strong> are
@@ -126,7 +117,7 @@ export function AboutContent() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
+        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8">
           {values.map((value, i) => (
             <motion.div
               key={value.title}
@@ -134,33 +125,24 @@ export function AboutContent() {
               variants={fadeUp}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
-              className="rounded-3xl p-10 md:p-12 transition-all duration-500 group"
-              style={{
-                background: "var(--klyven-card-bg)",
-                border: "1px solid rgba(123, 47, 247, 0.16)",
-                backdropFilter: "blur(16px)",
-                boxShadow: "var(--klyven-card-shadow)",
-              }}
+              className="klyven-card rounded-3xl p-9 md:p-12"
+              style={{ borderColor: "rgba(123, 47, 247, 0.18)" }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "rgba(123, 47, 247, 0.35)";
-                e.currentTarget.style.background = "var(--klyven-card-bg-hover)";
+                e.currentTarget.style.borderColor = "rgba(123, 47, 247, 0.4)";
                 useStore.getState().setCursorVariant("hover");
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(123, 47, 247, 0.16)";
-                e.currentTarget.style.background = "var(--klyven-card-bg)";
+                e.currentTarget.style.borderColor = "rgba(123, 47, 247, 0.18)";
                 useStore.getState().setCursorVariant("default");
               }}
             >
-              <span className="block text-2xl mb-4 text-violet-400/60">
+              <span className="mb-4 block text-2xl text-violet-400/70">
                 {value.icon}
               </span>
-              <h3 className="text-base tracking-[0.05em] uppercase text-white">
+              <h3 className="text-base uppercase tracking-[0.08em] text-white md:text-lg">
                 {value.title}
               </h3>
-              <p className="mt-4 text-sm leading-relaxed text-blue-100/70">
-                {value.body}
-              </p>
+              <p className="k-body mt-4">{value.body}</p>
             </motion.div>
           ))}
         </div>
@@ -173,7 +155,7 @@ export function AboutContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="mt-14 text-sm md:text-base leading-relaxed text-blue-100/80 max-w-2xl"
+          className="k-body mt-12 max-w-3xl"
         >
           As a parent company, KLYVEN builds and ships real products — and
           publishes the research behind them, in the open. We are growing our leadership

@@ -52,14 +52,14 @@ export function SchoolsContent() {
   return (
     <div ref={ref} className="w-full">
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 py-32 overflow-hidden">
+      <section className="k-section">
         <div className="absolute inset-0 bg-gradient-to-b from-[#060914]/50 via-transparent to-[#060914]/60" />
-        <div className="relative max-w-3xl mx-auto text-center">
+        <div className="k-container text-center">
           <motion.span
             initial={{ opacity: 0, y: 12 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE }}
-            className="inline-block text-[11px] tracking-[0.5em] uppercase text-cyan-400/60 mb-8"
+            className="k-eyebrow inline-block text-cyan-400/70"
           >
             KLYVEN × Education
           </motion.span>
@@ -67,7 +67,7 @@ export function SchoolsContent() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
-            className="text-[clamp(2.5rem,6vw,5rem)] font-extralight tracking-[-0.03em] leading-[1.1] text-white"
+            className="k-heading"
           >
             Software built for{" "}
             <span className="text-cyan-400">your school</span>
@@ -76,13 +76,13 @@ export function SchoolsContent() {
             initial={{ scaleX: 0, opacity: 0 }}
             animate={isInView ? { scaleX: 1, opacity: 1 } : {}}
             transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
-            className="mt-8 mb-8 h-px w-16 mx-auto bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
+            className="mx-auto mt-6 h-px w-16 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
           />
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE, delay: 0.35 }}
-            className="text-sm md:text-base leading-relaxed text-blue-100/70 max-w-xl mx-auto"
+            className="k-body mx-auto mt-6 max-w-2xl"
           >
             KLYVEN custom-builds software for schools — from the systems that
             run your campus to the tools your teachers and students use every
@@ -92,11 +92,11 @@ export function SchoolsContent() {
             initial={{ opacity: 0, y: 12 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
             <Link
               href="/classsync/"
-              className="inline-flex items-center gap-3 text-xs tracking-[0.25em] uppercase py-4 px-10 rounded-full transition-all duration-500 text-white"
+              className="k-button text-white"
               style={{
                 background: "rgba(0,212,255,0.2)",
                 border: "1px solid rgba(0,212,255,0.45)",
@@ -119,7 +119,7 @@ export function SchoolsContent() {
             </Link>
             <Link
               href="/contact"
-              className="text-xs tracking-[0.25em] uppercase py-4 px-10 rounded-full transition-all duration-500 text-white"
+              className="k-button text-white"
               style={{
                 background: "rgba(0,212,255,0.15)",
                 border: "1px solid rgba(0,212,255,0.3)",
@@ -141,7 +141,7 @@ export function SchoolsContent() {
             </Link>
             <a
               href="#capabilities"
-              className="text-xs tracking-[0.25em] uppercase py-4 px-10 rounded-full transition-all duration-500 text-blue-100/60"
+              className="k-button text-blue-100/60"
               style={{ border: "1px solid rgba(255,255,255,0.1)" }}
               onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
               onMouseLeave={() => useStore.getState().setCursorVariant("default")}
@@ -153,18 +153,18 @@ export function SchoolsContent() {
       </section>
 
       {/* Capabilities */}
-      <section id="capabilities" className="px-6 py-24">
-        <div className="max-w-4xl mx-auto">
+      <section id="capabilities" className="relative w-full px-4 py-20 md:px-6 md:py-28">
+        <div className="k-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE }}
-            className="mb-16"
+            className="mb-12 md:mb-16"
           >
-            <span className="text-[11px] tracking-[0.4em] uppercase text-cyan-400/60">
+            <span className="k-eyebrow text-cyan-400/70">
               What we build
             </span>
-            <h2 className="mt-4 text-[clamp(2rem,4vw,3.5rem)] font-extralight tracking-[-0.03em] leading-[1.1] text-white">
+            <h2 className="k-heading">
               The Campus <span className="text-cyan-400">Spec</span>
             </h2>
           </motion.div>
@@ -177,8 +177,8 @@ export function SchoolsContent() {
                 custom={i}
                 initial="hidden"
                 animate={isInView ? "visible" : "hidden"}
-                className="grid grid-cols-12 gap-4 py-10 border-t"
-                style={{ borderColor: "rgba(255,255,255,0.06)" }}
+                className="grid grid-cols-12 gap-4 border-t py-9 md:py-10"
+                style={{ borderColor: "rgba(255,255,255,0.08)" }}
                 onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
                 onMouseLeave={() => useStore.getState().setCursorVariant("default")}
               >
@@ -188,14 +188,12 @@ export function SchoolsContent() {
                   </span>
                 </div>
                 <div className="col-span-12 md:col-span-4">
-                  <h3 className="text-lg font-extralight tracking-[0.02em] text-white leading-snug">
+                  <h3 className="text-lg font-extralight leading-snug tracking-[0.02em] text-white md:text-xl">
                     {cap.title}
                   </h3>
                 </div>
                 <div className="col-span-12 md:col-span-6">
-                  <p className="text-sm leading-relaxed text-blue-100/70">
-                    {cap.body}
-                  </p>
+                  <p className="k-body">{cap.body}</p>
                 </div>
               </motion.div>
             ))}
@@ -204,18 +202,18 @@ export function SchoolsContent() {
       </section>
 
       {/* Process */}
-      <section className="px-6 py-24">
-        <div className="max-w-4xl mx-auto">
+      <section className="relative w-full px-4 py-20 md:px-6 md:py-28">
+        <div className="k-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE }}
-            className="mb-16"
+            className="mb-12 md:mb-16"
           >
-            <span className="text-[11px] tracking-[0.4em] uppercase text-cyan-400/60">
+            <span className="k-eyebrow text-cyan-400/70">
               How we work
             </span>
-            <h2 className="mt-4 text-[clamp(2rem,4vw,3.5rem)] font-extralight tracking-[-0.03em] leading-[1.1] text-white">
+            <h2 className="k-heading">
               The build <span className="text-cyan-400">sequence</span>
             </h2>
           </motion.div>
@@ -224,25 +222,19 @@ export function SchoolsContent() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-            className="rounded-3xl p-10 md:p-14"
-            style={{
-              background: "var(--klyven-card-bg)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              backdropFilter: "blur(20px)",
-              boxShadow: "var(--klyven-card-shadow)",
-            }}
+            className="klyven-card rounded-3xl px-8 py-10 md:px-14 md:py-14"
           >
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-8 relative">
+            <div className="relative grid grid-cols-2 gap-8 sm:grid-cols-5">
               <div
-                className="hidden sm:block absolute top-[18px] left-[10%] right-[10%] h-px"
+                className="absolute left-[10%] right-[10%] top-[18px] hidden h-px sm:block"
                 style={{
                   background: "linear-gradient(to right, rgba(0,212,255,0.15), rgba(0,212,255,0.35), rgba(0,212,255,0.15))",
                 }}
               />
               {steps.map((step, i) => (
-                <div key={step} className="text-center relative">
+                <div key={step} className="relative text-center">
                   <span
-                    className="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-xs text-cyan-400"
+                    className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-xs text-cyan-400"
                     style={{
                       background: "#060914",
                       border: "1px solid rgba(0,212,255,0.3)",
@@ -250,7 +242,7 @@ export function SchoolsContent() {
                   >
                     {i + 1}
                   </span>
-                  <p className="mt-4 text-[11px] tracking-[0.2em] uppercase text-blue-100/70">
+                  <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-blue-100/70">
                     {step}
                   </p>
                 </div>
@@ -261,31 +253,25 @@ export function SchoolsContent() {
       </section>
 
       {/* CTA */}
-      <section className="px-6 py-24">
-        <div className="max-w-3xl mx-auto">
+      <section className="relative w-full px-4 py-20 md:px-6 md:py-28">
+        <div className="k-container text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-            className="rounded-3xl p-10 md:p-14 text-center"
-            style={{
-              background: "linear-gradient(135deg, rgba(0,212,255,0.08), rgba(123,47,247,0.08))",
-              border: "1px solid rgba(0,212,255,0.15)",
-              backdropFilter: "blur(20px)",
-              boxShadow: "var(--klyven-card-shadow)",
-            }}
+            className="klyven-card rounded-3xl px-8 py-9 md:px-14 md:py-12"
           >
-            <h2 className="text-2xl md:text-3xl font-extralight tracking-[-0.02em] text-white leading-snug">
+            <h2 className="text-2xl font-extralight leading-snug tracking-[-0.02em] text-white md:text-3xl">
               Let&apos;s build your{" "}
               <span className="text-cyan-400">school&apos;s software</span>
             </h2>
-            <p className="mt-5 text-sm md:text-base leading-relaxed text-blue-100/70 max-w-md mx-auto">
+            <p className="k-body mx-auto mt-5 max-w-xl">
               Tell us how your school works and what needs fixing — we&apos;ll
               design the right software around it.
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-block text-xs tracking-[0.25em] uppercase py-4 px-10 rounded-full transition-all duration-500 text-white"
+              className="k-button mt-8 text-white"
               style={{
                 background: "rgba(0,212,255,0.15)",
                 border: "1px solid rgba(0,212,255,0.3)",

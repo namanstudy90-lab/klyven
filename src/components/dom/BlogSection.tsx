@@ -29,52 +29,41 @@ export function BlogSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section
-      ref={ref}
-      className="relative w-full min-h-screen flex flex-col items-center justify-center select-none py-24 px-4 overflow-hidden"
-    >
+    <section id="blog" ref={ref} className="k-section">
       <div className="absolute inset-0 bg-gradient-to-b from-[#060914]/40 via-[#060914]/50 to-[#060914]/40" />
       <motion.div
-        className="relative mb-14 text-center"
+        className="relative mb-12 text-center md:mb-16"
         initial={{ opacity: 0, y: 20 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
-        <span className="text-xs tracking-[0.4em] uppercase text-cyan-400/60">Latest Updates</span>
-        <div className="mt-3 h-px w-12 mx-auto bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
-        <h2 className="mt-6 text-[clamp(2rem,4vw,3.5rem)] font-extralight tracking-[-0.03em] text-white">
-          Blog &amp; News
-        </h2>
+        <span className="k-eyebrow text-cyan-400/70">Latest Updates</span>
+        <div className="mt-4 h-px w-14 mx-auto bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
+        <h2 className="k-heading">Blog &amp; News</h2>
       </motion.div>
-      <div className="relative max-w-4xl w-full px-4 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+      <div className="k-container grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
         {POSTS.map((post, i) => (
           <motion.article
             key={post.title}
-            className="rounded-3xl p-8 transition-all duration-700 flex flex-col"
+            className="klyven-card flex flex-col rounded-3xl px-9 py-9 md:px-11 md:py-11"
             style={{
-              background: "var(--klyven-card-bg)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
-              backdropFilter: "blur(20px)",
-              boxShadow: "var(--klyven-card-shadow)",
               transform: isInView ? "translateY(0)" : `translateY(${50 * (i + 1)}px)`,
               opacity: isInView ? 1 : 0,
               transition: `all 0.8s cubic-bezier(0.16,1,0.3,1) ${i * 0.15}s`,
             }}
           >
-            <h3 className="text-base tracking-[0.05em] mb-4 text-white leading-snug">
+            <h3 className="mb-4 text-lg font-normal leading-snug text-white">
               {post.title}
             </h3>
-            <p className="text-xs text-blue-100/50 mb-4">
+            <p className="mb-5 text-xs uppercase tracking-[0.15em] text-blue-100/45">
               {post.date}
             </p>
-            <p className="text-sm leading-relaxed text-blue-100/70 flex-1">
-              {post.summary}
-            </p>
-            <div className="flex flex-wrap gap-2 mt-6">
+            <p className="k-body flex-1">{post.summary}</p>
+            <div className="mt-7 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] tracking-[0.15em] uppercase px-3 py-1 rounded-full"
+                  className="rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.15em]"
                   style={{
                     background: "rgba(0, 212, 255, 0.06)",
                     border: "1px solid rgba(0, 212, 255, 0.12)",

@@ -38,24 +38,21 @@ export function ContactContent() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section ref={ref} className="w-full min-h-screen py-20 md:py-28 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section ref={ref} className="k-section">
+      <div className="k-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span
-            className="text-xs tracking-[0.4em] uppercase"
-            style={{ color: "rgba(0, 212, 255, 0.6)" }}
-          >
+          <span className="k-eyebrow" style={{ color: "rgba(0, 212, 255, 0.7)" }}>
             Get in Touch
           </span>
-          <h1 className="mt-4 text-[clamp(2.5rem,5vw,4rem)] font-extralight tracking-[-0.04em] leading-[1.05] text-white">
+          <h1 className="k-heading">
             Let&apos;s <span className="text-cyan-400">Connect</span>
           </h1>
           <div
-            className="my-8 h-px w-24"
+            className="mt-6 h-px w-24"
             style={{
               background:
                 "linear-gradient(to right, rgba(0,212,255,0.4), transparent)",
@@ -71,14 +68,14 @@ export function ContactContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="text-sm md:text-base leading-relaxed text-blue-100/80 max-w-xl"
+          className="k-body mt-8 max-w-2xl"
         >
           Whether you&apos;re a founder, developer, or dreamer with the next big
           idea, we&apos;d love to hear from you. Reach us by email or on
           Instagram.
         </motion.p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
+        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8">
           {channels.map((channel, i) => (
             <motion.a
               key={channel.handle}
@@ -92,28 +89,19 @@ export function ContactContent() {
                 duration: 0.9,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="rounded-3xl p-10 md:p-12 block transition-all duration-500"
-              style={{
-                background: "var(--klyven-card-bg)",
-                border: `1px solid ${channel.accent}22`,
-                backdropFilter: "blur(20px)",
-                boxShadow: "var(--klyven-card-shadow)",
-              }}
+              className="klyven-card block rounded-3xl p-9 md:p-12"
+              style={{ borderColor: `${channel.accent}22` }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = `${channel.accent}55`;
-                e.currentTarget.style.transform = "translateY(-6px)";
-                e.currentTarget.style.boxShadow = `0 20px 60px -20px ${channel.accent}33`;
                 useStore.getState().setCursorVariant("hover");
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = `${channel.accent}22`;
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "var(--klyven-card-shadow)";
                 useStore.getState().setCursorVariant("default");
               }}
             >
               <span
-                className="block text-3xl mb-5"
+                className="mb-5 block text-3xl"
                 style={{ color: `${channel.accent}88` }}
               >
                 {channel.icon}
@@ -124,8 +112,8 @@ export function ContactContent() {
               >
                 {channel.label}
               </span>
-              <h2 className="mt-3 text-xl text-white">{channel.handle}</h2>
-              <p className="mt-3 text-sm text-blue-100/60">{channel.body}</p>
+              <h2 className="mt-3 text-xl text-white md:text-2xl">{channel.handle}</h2>
+              <p className="k-body mt-3">{channel.body}</p>
             </motion.a>
           ))}
         </div>
@@ -138,22 +126,15 @@ export function ContactContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="rounded-3xl p-10 md:p-12 mt-14"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(0,212,255,0.08), rgba(123,47,247,0.08))",
-            border: "1px solid rgba(0, 212, 255, 0.18)",
-            backdropFilter: "blur(20px)",
-            boxShadow: "var(--klyven-card-shadow)",
-          }}
+          className="klyven-card mt-12 rounded-3xl p-9 md:p-12"
         >
           <span
-            className="text-[10px] tracking-[0.25em] uppercase"
+            className="k-eyebrow"
             style={{ color: "rgba(0, 212, 255, 0.8)" }}
           >
             Official Email
           </span>
-          <p className="mt-4 text-sm md:text-base leading-relaxed text-blue-100/80">
+          <p className="k-body mt-4">
             Prefer email? Reach us directly at{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}`}

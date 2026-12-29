@@ -34,7 +34,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 
       <header className="w-full sticky top-0 z-40">
         <div
-          className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between"
+          className="max-w-[90rem] mx-auto px-5 md:px-8 py-3 flex items-center justify-between"
           style={{
             background: "rgba(6, 9, 20, 0.85)",
             borderBottom: "1px solid rgba(0, 212, 255, 0.1)",
@@ -90,27 +90,33 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        {menuOpen && (
-          <div
-            className="md:hidden px-6 py-4 flex flex-col gap-4"
-            style={{
-              background: "rgba(6, 9, 20, 0.95)",
-              borderBottom: "1px solid rgba(0, 212, 255, 0.1)",
-            }}
-          >
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-300 ease-out ${
+            menuOpen ? "pointer-events-auto" : "pointer-events-none"
+          }`}
+          style={{
+            maxHeight: menuOpen ? "24rem" : "0px",
+            opacity: menuOpen ? 1 : 0,
+            background: "rgba(6, 9, 20, 0.95)",
+            borderBottom: menuOpen
+              ? "1px solid rgba(0, 212, 255, 0.1)"
+              : "1px solid transparent",
+          }}
+        >
+          <div className="px-6 py-4 flex flex-col gap-4">
             {NAV.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-xs tracking-[0.2em] uppercase transition-all duration-300"
+                className="text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:text-cyan-400"
                 style={{ color: "rgba(200, 220, 255, 0.8)" }}
               >
                 {item.label}
               </Link>
             ))}
           </div>
-        )}
+        </div>
       </header>
 
       <main className="relative z-10 flex-1 w-full">{children}</main>
@@ -119,7 +125,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
         className="w-full relative z-10"
         style={{ borderTop: "1px solid rgba(0, 212, 255, 0.08)" }}
       >
-        <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="max-w-[90rem] mx-auto px-5 md:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <Link
             href="/"
             className="text-sm font-extralight tracking-[0.3em] text-white"

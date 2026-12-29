@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { ScrollTracker } from "@/components/dom/ScrollTracker";
+import { SectionNav } from "@/components/dom/SectionNav";
 import { HeroSection } from "@/components/dom/HeroSection";
 import { ServicesSection } from "@/components/dom/ServicesSection";
 import { ProductsSection } from "@/components/dom/ProductsSection";
@@ -37,6 +38,7 @@ export default function Home() {
         <FooterSection />
       </div>
       <ScrollTracker />
+      <SectionNav />
     </>
   );
 }

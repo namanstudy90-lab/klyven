@@ -8,32 +8,24 @@ export function CTASection() {
   const [email, setEmail] = useState("");
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center justify-center select-none py-24 px-4 overflow-hidden">
+    <section id="get-started" className="k-section">
       <div className="absolute inset-0 bg-gradient-to-b from-[#060914]/50 via-[#060914]/40 to-[#060914]/60" />
-      <div className="relative max-w-3xl w-full px-4 text-center">
-        <div
-          className="rounded-3xl p-10 md:p-16"
-          style={{
-            background: "var(--klyven-card-bg)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
-            backdropFilter: "blur(20px)",
-            boxShadow: "var(--klyven-card-shadow)",
-          }}
-        >
-          <h2 className="text-[clamp(2.5rem,5vw,4rem)] font-extralight tracking-[-0.04em] leading-[1.05] text-white">
+      <div className="k-container text-center">
+        <div className="klyven-card rounded-3xl px-9 py-10 md:px-16 md:py-14">
+          <h2 className="k-heading mt-0">
             Start Building With{" "}
             <span className="text-cyan-400">KLYVEN</span>
           </h2>
-          <div className="mt-6 h-px w-20 mx-auto bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
-          <p className="mt-6 text-sm leading-relaxed max-w-lg mx-auto text-blue-100/70">
+          <div className="mt-6 h-px w-20 mx-auto bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
+          <p className="k-body mx-auto mt-6 max-w-2xl">
             Whether you&apos;re a developer exploring open-source tools, a founder looking for
             a technology partner, or a dreamer with the next big idea — there&apos;s a place
             for you here.
           </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+          <div className="mx-auto mt-10 flex max-w-md flex-col gap-4 sm:flex-row">
             <Link
               href="/contact"
-              className="flex-1 py-4 px-6 rounded-full text-xs tracking-[0.25em] uppercase transition-all duration-500 text-center text-white"
+              className="k-button flex-1 text-white"
               style={{
                 background: "linear-gradient(135deg, rgba(0,212,255,0.2), rgba(123,47,247,0.2))",
                 border: "1px solid rgba(0,212,255,0.3)",
@@ -55,10 +47,10 @@ export function CTASection() {
             </Link>
             <Link
               href="/contact"
-              className="flex-1 py-4 px-6 rounded-full text-xs tracking-[0.25em] uppercase transition-all duration-500 text-center text-blue-100/70"
+              className="k-button flex-1 text-blue-100/75"
               style={{
                 background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                border: "1px solid rgba(255,255,255,0.14)",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = "rgba(255,255,255,0.08)";
@@ -67,33 +59,33 @@ export function CTASection() {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.14)";
                 useStore.getState().setCursorVariant("default");
               }}
             >
               Partner With Us
             </Link>
           </div>
-          <div className="mt-8 flex items-center justify-center gap-3">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <input
               type="email"
               placeholder="Join the newsletter"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 max-w-xs px-5 py-3 rounded-full text-sm tracking-[0.05em] outline-none transition-all duration-300"
+              className="min-w-0 flex-1 rounded-full px-5 py-3 text-sm tracking-[0.05em] outline-none transition-all duration-300 sm:max-w-xs"
               style={{
-                background: "rgba(0,0,0,0.4)",
-                border: "1px solid rgba(0,212,255,0.12)",
+                background: "rgba(0,0,0,0.45)",
+                border: "1px solid rgba(0,212,255,0.16)",
                 color: "#eef4ff",
               }}
               onFocus={() => useStore.getState().setCursorVariant("hover")}
               onBlur={() => useStore.getState().setCursorVariant("default")}
             />
             <button
-              className="px-6 py-3 rounded-full text-[10px] tracking-[0.25em] uppercase whitespace-nowrap transition-all duration-500 text-blue-100/70"
+              className="k-button whitespace-nowrap text-blue-100/80"
               style={{
                 background: "rgba(0,212,255,0.08)",
-                border: "1px solid rgba(0,212,255,0.15)",
+                border: "1px solid rgba(0,212,255,0.18)",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = "rgba(0,212,255,0.15)";
