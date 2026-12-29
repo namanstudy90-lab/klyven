@@ -21,6 +21,11 @@ KLYVEN custom-builds software for schools and institutions — from the systems 
 
 ## Products
 
+### ClassSync — Teacher absent. Lesson isn't.
+Status: early access · Built by KLYVEN
+URL: https://klyven.qzz.io/classsync/
+ClassSync is AI lesson continuity software for schools. When a teacher can't make it, ClassSync takes over the smartboard and continues the lesson from the exact point they left off, in the teacher's own teaching style. It resumes the same slide and the very next step, teaches in a style learned from the teacher's previous lessons, runs on existing classroom smartboards without new hardware, and keeps the teacher in control with lesson summaries and remote takeover. Also referred to as Classsync or Class Sync. Contact for early access: Klyven4UU@gmail.com
+
 ### Nexcarto — Everyday essentials, delivered local
 Status: live · Price: paid
 Local delivery that connects neighborhoods with nearby shops and services — groceries, food, clothing, medicine, and more. Community-first and built for what you need, when you need it. Nexcarto is a next-generation geospatial platform.
@@ -59,6 +64,8 @@ KLYVEN explores roles for AI Engineers, OS Developers, Product Designers, and In
 ## Links
 
 - Landing page: https://klyven.qzz.io/
+- ClassSync: https://klyven.qzz.io/classsync/
+- Schools: https://klyven.qzz.io/schools/
 - About: https://klyven.qzz.io/about/
 - Team: https://klyven.qzz.io/team/
 - Contact: https://klyven.qzz.io/contact/

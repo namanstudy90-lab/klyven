@@ -1,4 +1,11 @@
 User-Agent: *
 Allow: /
 
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: Bingbot
+Allow: /
+
+Host: https://klyven.qzz.io
 Sitemap: https://klyven.qzz.io/sitemap.xml

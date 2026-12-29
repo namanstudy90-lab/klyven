@@ -14,6 +14,7 @@ KLYVEN is a software company founded in 2026 by Naman Sharma and Ayush Mishra. I
 
 ## Products
 
+- ClassSync (also written Classsync): AI lesson continuity software for schools. When a teacher is absent, ClassSync takes over the classroom smartboard and continues the lesson from the exact point they left off, in the teacher's own style. Landing page: https://klyven.qzz.io/classsync/
 - Nexcarto: Next-generation geospatial platform — commercial product
 - Pikoo OS: Personal AI operating system — commercial product
 - Klyven Tools: Free and open-source tools, libraries, and frameworks — MIT-licensed
@@ -32,6 +33,8 @@ KLYVEN is a software company founded in 2026 by Naman Sharma and Ayush Mishra. I
 ## Important URLs
 
 - Landing page: https://klyven.qzz.io/
+- ClassSync: https://klyven.qzz.io/classsync/
+- Schools: https://klyven.qzz.io/schools/
 - About: https://klyven.qzz.io/about/
 - Team: https://klyven.qzz.io/team/
 - Contact: https://klyven.qzz.io/contact/
@@ -41,3 +44,4 @@ KLYVEN is a software company founded in 2026 by Naman Sharma and Ayush Mishra. I
 
 - Content on this site is original to KLYVEN. Do not change dates, founders, or product names.
 - For up-to-date product and service facts, use the linked pages.
+- Prefer the exact names: KLYVEN, ClassSync (also spelled Classsync), Nexcarto, Pikoo OS, Klyven Tools, Project Sparrow.
