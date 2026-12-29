@@ -30,6 +30,10 @@ export function TeamContent() {
 
   return (
     <section ref={ref} className="k-section">
+      <div className="k-ambient">
+        <span className="k-orb k-orb-cyan k-orb-a" />
+        <span className="k-orb k-orb-violet k-orb-b" />
+      </div>
       <div className="k-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -40,7 +44,7 @@ export function TeamContent() {
             Founders &amp; Team
           </span>
           <h1 className="k-heading">
-            Built by <span className="text-cyan-400">Founders</span>
+            Built by <span className="k-shimmer-text k-shimmer-cyan">Founders</span>
           </h1>
           <div
             className="mt-6 h-px w-24"
@@ -93,7 +97,7 @@ export function TeamContent() {
             >
               <div className="flex items-center gap-6">
                 <div
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-extralight"
+                  className="k-avatar-orb flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-extralight"
                   style={{
                     background: `linear-gradient(135deg, ${founder.accent}33, rgba(123,47,247,0.2))`,
                     border: `1px solid ${founder.accent}55`,
@@ -168,7 +172,7 @@ export function TeamContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="klyven-card mt-12 rounded-3xl p-9 md:p-12"
+          className="klyven-card k-sheen mt-12 rounded-3xl p-9 md:p-12"
         >
           <p
             className="k-eyebrow"

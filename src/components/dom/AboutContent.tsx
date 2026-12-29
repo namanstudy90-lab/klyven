@@ -47,6 +47,10 @@ export function AboutContent() {
 
   return (
     <section ref={ref} className="k-section">
+      <div className="k-ambient">
+        <span className="k-orb k-orb-violet k-orb-a" />
+        <span className="k-orb k-orb-cyan k-orb-b" />
+      </div>
       <div className="k-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -57,7 +61,7 @@ export function AboutContent() {
             Our Mission
           </span>
           <h1 className="k-heading">
-            Engineering the <span style={{ color: "#7b2ff7" }}>Future</span>
+            Engineering the <span className="k-shimmer-text k-shimmer-violet">Future</span>
           </h1>
           <div
             className="mt-6 h-px w-24"
@@ -100,7 +104,7 @@ export function AboutContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="klyven-card mt-12 rounded-3xl p-9 md:p-12"
+          className="klyven-card k-sheen mt-12 rounded-3xl p-9 md:p-12"
         >
           <h2 className="text-xl font-extralight tracking-[-0.02em] text-white md:text-2xl">
             Open Source <span style={{ color: "#00d4ff" }}>&amp;</span>{" "}
@@ -136,7 +140,10 @@ export function AboutContent() {
                 useStore.getState().setCursorVariant("default");
               }}
             >
-              <span className="mb-4 block text-2xl text-violet-400/70">
+              <span
+                className="k-icon-float mb-4 block text-2xl text-violet-400/70"
+                style={{ animationDelay: `${i * 0.5}s` }}
+              >
                 {value.icon}
               </span>
               <h3 className="text-base uppercase tracking-[0.08em] text-white md:text-lg">

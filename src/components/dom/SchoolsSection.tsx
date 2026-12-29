@@ -11,6 +11,10 @@ export function SchoolsSection() {
 
   return (
     <section id="schools" ref={ref} className="k-section">
+      <div className="k-ambient">
+        <span className="k-orb k-orb-cyan k-orb-a" />
+        <span className="k-orb k-orb-violet k-orb-b" />
+      </div>
       <div className="absolute inset-0 bg-gradient-to-b from-[#060914]/40 via-[#060914]/50 to-[#060914]/40" />
       <div className="k-container text-center">
         <motion.div
@@ -22,14 +26,14 @@ export function SchoolsSection() {
           <div className="mt-4 h-px w-14 mx-auto bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
         </motion.div>
         <motion.div
-          className="klyven-card mt-6 rounded-3xl px-9 py-10 md:px-16 md:py-14"
+          className="klyven-card k-sheen mt-6 rounded-3xl px-9 py-10 md:px-16 md:py-14"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
         >
           <h2 className="k-heading mt-0">
             A brighter way to build{" "}
-            <span className="text-cyan-400">school software</span>
+            <span className="k-shimmer-text k-shimmer-cyan">school software</span>
           </h2>
           <p className="k-body mx-auto mt-6 max-w-2xl">
             KLYVEN builds software for schools — from custom campus systems to

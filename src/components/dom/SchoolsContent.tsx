@@ -53,6 +53,10 @@ export function SchoolsContent() {
     <div ref={ref} className="w-full">
       {/* Hero */}
       <section className="k-section">
+        <div className="k-ambient">
+          <span className="k-orb k-orb-cyan k-orb-a" />
+          <span className="k-orb k-orb-violet k-orb-b" />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#060914]/50 via-transparent to-[#060914]/60" />
         <div className="k-container text-center">
           <motion.span
@@ -70,7 +74,7 @@ export function SchoolsContent() {
             className="k-heading"
           >
             Software built for{" "}
-            <span className="text-cyan-400">your school</span>
+            <span className="k-shimmer-text k-shimmer-cyan">your school</span>
           </motion.h1>
           <motion.div
             initial={{ scaleX: 0, opacity: 0 }}
@@ -154,6 +158,9 @@ export function SchoolsContent() {
 
       {/* Capabilities */}
       <section id="capabilities" className="relative w-full px-4 py-20 md:px-6 md:py-28">
+        <div className="k-ambient">
+          <span className="k-orb k-orb-cyan k-orb-c" />
+        </div>
         <div className="k-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -165,7 +172,7 @@ export function SchoolsContent() {
               What we build
             </span>
             <h2 className="k-heading">
-              The Campus <span className="text-cyan-400">Spec</span>
+              The Campus <span className="k-shimmer-text k-shimmer-cyan">Spec</span>
             </h2>
           </motion.div>
 
@@ -177,13 +184,13 @@ export function SchoolsContent() {
                 custom={i}
                 initial="hidden"
                 animate={isInView ? "visible" : "hidden"}
-                className="grid grid-cols-12 gap-4 border-t py-9 md:py-10"
+                className="k-cap-row grid grid-cols-12 gap-4 border-t px-4 py-9 md:px-6 md:py-10"
                 style={{ borderColor: "rgba(255,255,255,0.08)" }}
                 onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
                 onMouseLeave={() => useStore.getState().setCursorVariant("default")}
               >
                 <div className="col-span-12 md:col-span-2">
-                  <span className="text-4xl font-extralight text-cyan-400/40">
+                  <span className="k-cap-num text-4xl font-extralight text-cyan-400/40">
                     {cap.index}
                   </span>
                 </div>
@@ -203,6 +210,9 @@ export function SchoolsContent() {
 
       {/* Process */}
       <section className="relative w-full px-4 py-20 md:px-6 md:py-28">
+        <div className="k-ambient">
+          <span className="k-orb k-orb-violet k-orb-b" />
+        </div>
         <div className="k-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -214,7 +224,7 @@ export function SchoolsContent() {
               How we work
             </span>
             <h2 className="k-heading">
-              The build <span className="text-cyan-400">sequence</span>
+              The build <span className="k-shimmer-text k-shimmer-cyan">sequence</span>
             </h2>
           </motion.div>
 
@@ -225,16 +235,12 @@ export function SchoolsContent() {
             className="klyven-card rounded-3xl px-8 py-10 md:px-14 md:py-14"
           >
             <div className="relative grid grid-cols-2 gap-8 sm:grid-cols-5">
-              <div
-                className="absolute left-[10%] right-[10%] top-[18px] hidden h-px sm:block"
-                style={{
-                  background: "linear-gradient(to right, rgba(0,212,255,0.15), rgba(0,212,255,0.35), rgba(0,212,255,0.15))",
-                }}
-              />
+              <div className="k-flow-line absolute left-[10%] right-[10%] top-[18px] hidden h-px sm:block" />
+              <span className="k-flow-dot hidden sm:block" aria-hidden="true" />
               {steps.map((step, i) => (
-                <div key={step} className="relative text-center">
+                <div key={step} className="k-process-step relative text-center">
                   <span
-                    className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-xs text-cyan-400"
+                    className="k-step-node relative inline-flex h-10 w-10 items-center justify-center rounded-full text-xs text-cyan-400"
                     style={{
                       background: "#060914",
                       border: "1px solid rgba(0,212,255,0.3)",
@@ -254,16 +260,19 @@ export function SchoolsContent() {
 
       {/* CTA */}
       <section className="relative w-full px-4 py-20 md:px-6 md:py-28">
+        <div className="k-ambient">
+          <span className="k-orb k-orb-cyan k-orb-a" />
+        </div>
         <div className="k-container text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-            className="klyven-card rounded-3xl px-8 py-9 md:px-14 md:py-12"
+            className="klyven-card k-sheen rounded-3xl px-8 py-9 md:px-14 md:py-12"
           >
             <h2 className="text-2xl font-extralight leading-snug tracking-[-0.02em] text-white md:text-3xl">
               Let&apos;s build your{" "}
-              <span className="text-cyan-400">school&apos;s software</span>
+              <span className="k-shimmer-text k-shimmer-cyan">school&apos;s software</span>
             </h2>
             <p className="k-body mx-auto mt-5 max-w-xl">
               Tell us how your school works and what needs fixing — we&apos;ll

@@ -39,6 +39,10 @@ export function ContactContent() {
 
   return (
     <section ref={ref} className="k-section">
+      <div className="k-ambient">
+        <span className="k-orb k-orb-cyan k-orb-a" />
+        <span className="k-orb k-orb-violet k-orb-b" />
+      </div>
       <div className="k-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -49,7 +53,7 @@ export function ContactContent() {
             Get in Touch
           </span>
           <h1 className="k-heading">
-            Let&apos;s <span className="text-cyan-400">Connect</span>
+            Let&apos;s <span className="k-shimmer-text k-shimmer-cyan">Connect</span>
           </h1>
           <div
             className="mt-6 h-px w-24"
@@ -101,8 +105,8 @@ export function ContactContent() {
               }}
             >
               <span
-                className="mb-5 block text-3xl"
-                style={{ color: `${channel.accent}88` }}
+                className="k-icon-float mb-5 block text-3xl"
+                style={{ color: `${channel.accent}88`, animationDelay: `${i * 0.5}s` }}
               >
                 {channel.icon}
               </span>
@@ -126,7 +130,7 @@ export function ContactContent() {
             duration: 0.8,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="klyven-card mt-12 rounded-3xl p-9 md:p-12"
+          className="klyven-card k-sheen mt-12 rounded-3xl p-9 md:p-12"
         >
           <span
             className="k-eyebrow"
