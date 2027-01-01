@@ -16,9 +16,6 @@ We engineer bespoke applications, platforms, and infrastructure tailored to your
 ### OS & Infrastructure
 Operating systems, low-level tooling, and cloud-native infrastructure — secure by design.
 
-### Software Built for Schools
-KLYVEN custom-builds software for schools and institutions — from the systems that run your campus to the tools your teachers and students use every day. Process: consult, design, build, deploy, support.
-
 ## Products
 
 ### ClassSync — Teacher absent. Lesson isn't.
@@ -65,7 +62,6 @@ KLYVEN explores roles for AI Engineers, OS Developers, Product Designers, and In
 
 - Landing page: https://klyven.qzz.io/
 - ClassSync: https://klyven.qzz.io/classsync/
-- Schools: https://klyven.qzz.io/schools/
 - About: https://klyven.qzz.io/about/
 - Team: https://klyven.qzz.io/team/
 - Contact: https://klyven.qzz.io/contact/

@@ -165,13 +165,12 @@ export function AboutContent() {
           className="k-body mt-12 max-w-3xl"
         >
           As a parent company, KLYVEN builds and ships real products — and
-          publishes the research behind them, in the open. We are growing our leadership
-          team now — hiring a CEO and co-founders today to help shape what&apos;s
-          next.{" "}
+          publishes the research behind them, in the open. We&apos;re always glad
+          to connect with people who share that ambition.{" "}
           <Link href="/contact" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300">
             Get in touch
           </Link>{" "}
-          to be part of it.
+          to be part of what&apos;s next.
         </motion.p>
       </div>
     </section>

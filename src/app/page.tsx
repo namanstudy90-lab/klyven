@@ -6,7 +6,6 @@ import { SectionNav } from "@/components/dom/SectionNav";
 import { HeroSection } from "@/components/dom/HeroSection";
 import { ServicesSection } from "@/components/dom/ServicesSection";
 import { ProductsSection } from "@/components/dom/ProductsSection";
-import { SchoolsSection } from "@/components/dom/SchoolsSection";
 import { OpenSourceSection } from "@/components/dom/OpenSourceSection";
 import { ResearchSection } from "@/components/dom/ResearchSection";
 import { BlogSection } from "@/components/dom/BlogSection";
@@ -28,7 +27,6 @@ export default function Home() {
         <HeroSection />
         <ServicesSection />
         <ProductsSection />
-        <SchoolsSection />
         <OpenSourceSection />
         <ResearchSection />
         <BlogSection />

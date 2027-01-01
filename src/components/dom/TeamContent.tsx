@@ -17,7 +17,6 @@ const reveal = {
 const NAV = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/#products" },
-  { label: "For Schools", href: "/schools/" },
   { label: "ClassSync", href: "/classsync/" },
   { label: "Contact", href: "/contact/" },
 ];
@@ -29,8 +28,6 @@ const MARQUEE = [
   "Product thinkers",
   "Open-source builders",
 ];
-
-const openRoles = ["CEO", "Co-founders", "AI Engineers", "Product Designers"];
 
 function portraitNumber(index: number) {
   return String(index + 1).padStart(2, "0");
@@ -244,9 +241,9 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
               >
                 <p>
                   We&apos;re a small, independent software company building
-                  AI-native products, open-source tools, and software for
-                  schools. No layers, no theatre — just people who like making
-                  things work beautifully.
+                  AI-native products, open-source tools, and software people
+                  actually use. No layers, no theatre — just people who like
+                  making things work beautifully.
                 </p>
                 <a href="#team" className="tm-scroll-link">
                   Meet the team <span aria-hidden="true">↓</span>
@@ -331,19 +328,15 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
                   <i aria-hidden="true" /> Growing the team
                 </span>
                 <h3>
-                  The next face on this page <em>could be yours.</em>
+                  Good people make <em>good things.</em>
                 </h3>
               </div>
               <div className="tm-growing-right">
                 <p>
-                  We&apos;re building the leadership team now — hiring a CEO,
-                  co-founders, and people who care about craft.
+                  We&apos;re a small team with big plans. If you care about
+                  craft and want to be part of what comes next, we&apos;d love
+                  to hear from you.
                 </p>
-                <ul>
-                  {openRoles.map((role) => (
-                    <li key={role}>{role}</li>
-                  ))}
-                </ul>
                 <Link href="/contact/" className="tm-text-link">
                   Introduce yourself <span aria-hidden="true">↗</span>
                 </Link>
@@ -398,7 +391,7 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
           </span>
           <div className="tm-wrap tm-cta-inner">
             <motion.span className="tm-kicker" {...reveal}>
-              <i aria-hidden="true" /> (03) — Join KLYVEN
+              <i aria-hidden="true" /> (03) — Get in touch
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 36 }}
@@ -406,7 +399,7 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.9, ease: EASE }}
             >
-              Good people <em>wanted.</em>
+              Good people, <em>good work.</em>
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -415,8 +408,8 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
               transition={{ duration: 0.85, ease: EASE, delay: 0.1 }}
             >
               If you like hard problems, small teams, and software with taste,
-              we should talk. We&apos;re hiring across leadership, engineering,
-              and design.
+              we should talk. Whether it&apos;s a product idea, a collaboration,
+              or just a hello — our inbox is open.
             </motion.p>
             <motion.div
               className="tm-cta-actions"
@@ -444,7 +437,7 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
             </Link>
             <p>
               An independent software company building AI-native products,
-              open-source tools, and software for schools.
+              open-source tools, and software people actually use.
             </p>
           </div>
 

@@ -9,14 +9,14 @@ const siteUrl = "https://klyven.qzz.io";
 export const metadata: Metadata = {
   title: "The Team Behind KLYVEN",
   description:
-    "Meet the people behind KLYVEN — co-founders Naman Sharma and Ayush Mishra, and the growing team building AI-native products, open-source tools, and software for schools.",
+    "Meet the people behind KLYVEN — co-founders Naman Sharma and Ayush Mishra, and the growing team building AI-native products, open-source tools, and software that matters.",
   alternates: {
     canonical: `${siteUrl}/team/`,
   },
   openGraph: {
     title: "The Team Behind KLYVEN",
     description:
-      "Meet the people behind KLYVEN — co-founders Naman Sharma and Ayush Mishra, and the team building AI-native products, open-source tools, and software for schools.",
+      "Meet the people behind KLYVEN — co-founders Naman Sharma and Ayush Mishra, and the team building AI-native products, open-source tools, and software that matters.",
     url: `${siteUrl}/team/`,
     type: "website",
   },

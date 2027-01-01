@@ -24,7 +24,6 @@ KLYVEN is a software company founded in 2026 by Naman Sharma and Ayush Mishra. I
 
 - Custom Software: Tailored AI-native platforms, APIs, and real-time systems
 - OS & Infrastructure: Operating systems, low-level tooling, and cloud-native infrastructure
-- Software Built for Schools: Custom software for schools and institutions
 
 ## Research
 
@@ -34,7 +33,6 @@ KLYVEN is a software company founded in 2026 by Naman Sharma and Ayush Mishra. I
 
 - Landing page: https://klyven.qzz.io/
 - ClassSync: https://klyven.qzz.io/classsync/
-- Schools: https://klyven.qzz.io/schools/
 - About: https://klyven.qzz.io/about/
 - Team: https://klyven.qzz.io/team/
 - Contact: https://klyven.qzz.io/contact/
