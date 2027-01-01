@@ -10,6 +10,7 @@ export type TeamMember = {
   tags: string[];
   accent: TeamAccent;
   featured?: boolean;
+  coreTeam?: boolean;
   instagram?: string;
   instagramHandle?: string;
 };
@@ -40,6 +41,16 @@ export const TEAM: TeamMember[] = [
     instagramHandle: "@ayush.mishra7532",
   },
   {
+    name: "Vinayak Pandey",
+    role: "Marketing Leader",
+    initials: "VP",
+    photo: "/team/vinayak-pandey.jpg",
+    bio: "Vinayak leads marketing at KLYVEN, shaping how the company tells its story and connects its products with the people who need them.",
+    tags: ["Marketing strategy", "Growth", "Brand storytelling"],
+    accent: "cobalt",
+    coreTeam: true,
+  },
+  {
     name: "Alina Farooqui",
     role: "HR",
     initials: "AF",
@@ -47,6 +58,17 @@ export const TEAM: TeamMember[] = [
     bio: "Alina handles human resources at KLYVEN, supporting the people and culture behind the team.",
     tags: ["Human resources", "People operations"],
     accent: "coral",
+    coreTeam: true,
+  },
+  {
+    name: "Kritarth Kesarwani",
+    role: "Marketing Advisor & Creative Head",
+    initials: "KK",
+    photo: "/team/kritarth-kesarwani.jpg",
+    bio: "Kritarth advises on marketing and leads creative direction at KLYVEN, bringing ideas and campaigns to life across every touchpoint.",
+    tags: ["Creative direction", "Marketing advisory", "Campaigns"],
+    accent: "coral",
+    coreTeam: true,
   },
   {
     name: "Raunak Kesarwani",

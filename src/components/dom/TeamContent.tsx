@@ -96,7 +96,9 @@ function PortraitCard({
         <span className="tp-portrait-sheen" aria-hidden="true" />
         <span className="tp-portrait-chip">
           <i aria-hidden="true" />
-          {member.role.split(" · ")[0]}
+          <span className="tp-portrait-chip-text">
+            {member.role.split(" · ")[0]}
+          </span>
           <b>/ {num}</b>
         </span>
       </div>
@@ -206,6 +208,11 @@ function TimelineMember({
           {first} <em>{last}</em>
         </h3>
         <span className="tp-member-role">{member.role}</span>
+        {member.coreTeam && (
+          <span className="tp-core-badge">
+            <i aria-hidden="true" /> Core team member
+          </span>
+        )}
         <p>{member.bio}</p>
         <div className="tp-member-foot">
           <div className="tp-tags">

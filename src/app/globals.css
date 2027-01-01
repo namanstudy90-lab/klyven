@@ -931,6 +931,7 @@ body:has(.tp-page) {
 .tp-mono-corner--tr { top: 0.9rem; right: 0.9rem; }
 .tp-mono-corner--bl { bottom: 0.9rem; left: 0.9rem; }
 .tp-mono-corner--br { bottom: 0.9rem; right: 0.9rem; }
+.tp-portrait--roster .tp-mono-caption { display: none; }
 .tp-mono-caption {
   position: absolute;
   right: 1rem;
@@ -988,7 +989,7 @@ body:has(.tp-page) {
   padding: 0.42rem 0.62rem;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
-  background: rgba(5, 7, 14, 0.56);
+  background: rgba(5, 7, 14, 0.78);
   color: #f1f3ff;
   font-size: 8px;
   font-weight: 700;
@@ -996,6 +997,8 @@ body:has(.tp-page) {
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
+  max-width: calc(100% - 1.5rem);
+  backdrop-filter: blur(8px);
   backdrop-filter: blur(12px);
 }
 .tp-portrait-chip i {
@@ -1013,7 +1016,15 @@ body:has(.tp-page) {
   background: var(--tp-coral);
   box-shadow: 0 0 10px var(--tp-coral);
 }
+.tp-portrait-chip i { flex-shrink: 0; }
+.tp-portrait-chip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .tp-portrait-chip b {
+  flex-shrink: 0;
   color: rgba(240, 243, 255, 0.55);
   font-weight: 600;
 }
@@ -1424,6 +1435,30 @@ body:has(.tp-page) {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.tp-core-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  padding: 0.32rem 0.62rem;
+  border: 1px solid rgba(217, 255, 87, 0.35);
+  border-radius: 999px;
+  background: rgba(217, 255, 87, 0.07);
+  color: var(--tp-lime);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.tp-core-badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tp-lime);
+  box-shadow: 0 0 10px var(--tp-lime);
+}
+.tp-member--left .tp-core-badge { flex-direction: row-reverse; }
 .tp-member-copy p {
   margin-top: 1rem;
   color: var(--tp-muted);
@@ -1866,6 +1901,7 @@ body:has(.tp-page) {
   }
   .tp-member--left .tp-member-foot,
   .tp-member--left .tp-tags { justify-content: flex-start; }
+  .tp-member--left .tp-core-badge { flex-direction: row; }
   .tp-member-copy h3 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
   .tp-member-node { left: 0.55rem; top: 4.5rem; margin-top: 0; }
   .tp-roster-empty {
