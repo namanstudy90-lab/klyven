@@ -114,14 +114,23 @@ const jsonLd = {
       founder: [
         {
           "@type": "Person",
+          "@id": `${siteUrl}/team/#naman-sharma`,
           name: "Naman Sharma",
-          url: `${siteUrl}/team`,
+          givenName: "Naman",
+          familyName: "Sharma",
+          jobTitle: "Co-Founder",
+          url: `${siteUrl}/team/#naman-sharma`,
           sameAs: ["https://www.instagram.com/naman.infinity"],
         },
         {
           "@type": "Person",
+          "@id": `${siteUrl}/team/#ayush-mishra`,
           name: "Ayush Mishra",
-          url: `${siteUrl}/team`,
+          givenName: "Ayush",
+          familyName: "Mishra",
+          jobTitle: "Co-Founder",
+          url: `${siteUrl}/team/#ayush-mishra`,
+          sameAs: ["https://www.instagram.com/ayush.mishra7532"],
         },
       ],
       contactPoint: {

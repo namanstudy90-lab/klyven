@@ -6,22 +6,6 @@ import { TEAM } from "@/lib/team";
 
 const siteUrl = "https://klyven.qzz.io";
 
-export const metadata: Metadata = {
-  title: "The Team Behind KLYVEN",
-  description:
-    "Meet the people behind KLYVEN — co-founders Naman Sharma and Ayush Mishra, and the growing team building AI-native products, open-source tools, and software that matters.",
-  alternates: {
-    canonical: `${siteUrl}/team/`,
-  },
-  openGraph: {
-    title: "The Team Behind KLYVEN",
-    description:
-      "Meet the people behind KLYVEN — co-founders Naman Sharma and Ayush Mishra, and the team building AI-native products, open-source tools, and software that matters.",
-    url: `${siteUrl}/team/`,
-    type: "website",
-  },
-};
-
 const teamWithPhotos = TEAM.map((member) => {
   if (!member.photo) return member;
   const filePath = path.join(
@@ -35,6 +19,42 @@ const teamWithPhotos = TEAM.map((member) => {
   };
 });
 
+const teamNames = teamWithPhotos.map((member) => member.name);
+const titleNames =
+  teamNames.length > 1
+    ? `${teamNames.slice(0, -1).join(", ")} & ${teamNames[teamNames.length - 1]}`
+    : teamNames[0];
+const pageTitle = `KLYVEN Team — ${titleNames}`;
+const founderLabel = teamNames.length > 1 ? "co-founders" : "founder";
+const pageDescription = `KLYVEN team page — meet ${founderLabel} ${titleNames}, plus the people building AI-native products, open-source tools, and software people actually use.`;
+
+export const metadata: Metadata = {
+  title: pageTitle,
+  description: pageDescription,
+  keywords: [
+    "KLYVEN team",
+    "KLYVEN team page",
+    "KLYVEN founders",
+    "KLYVEN co-founders",
+    ...teamNames,
+    ...teamNames.map((name) => `${name} KLYVEN`),
+  ],
+  alternates: {
+    canonical: `${siteUrl}/team/`,
+  },
+  openGraph: {
+    title: `${pageTitle} | KLYVEN`,
+    description: pageDescription,
+    url: `${siteUrl}/team/`,
+    type: "profile",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | KLYVEN`,
+    description: pageDescription,
+  },
+};
+
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -46,27 +66,63 @@ const breadcrumbLd = {
 
 const teamLd = {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "KLYVEN Team",
-  url: `${siteUrl}/team/`,
-  itemListElement: teamWithPhotos.map((member, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Person",
-      name: member.name,
-      jobTitle: member.role,
-      description: member.bio,
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${siteUrl}/team/#page`,
       url: `${siteUrl}/team/`,
-      ...(member.photo ? { image: `${siteUrl}${member.photo}` } : {}),
-      worksFor: {
+      name: pageTitle,
+      description: pageDescription,
+      isPartOf: {
+        "@type": "WebSite",
+        name: "KLYVEN",
+        url: siteUrl,
+      },
+      about: {
         "@type": "Organization",
         name: "KLYVEN",
         url: siteUrl,
       },
-      ...(member.instagram ? { sameAs: [member.instagram] } : {}),
+      mainEntity: {
+        "@type": "ItemList",
+        name: "KLYVEN Team",
+        numberOfItems: teamWithPhotos.length,
+        itemListElement: teamWithPhotos.map((member, index) => {
+          const parts = member.name.split(" ");
+          const familyName = parts.pop() ?? "";
+          const givenName = parts.join(" ");
+          const slug = member.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/(^-|-$)/g, "");
+          return {
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "Person",
+              "@id": `${siteUrl}/team/#${slug}`,
+              name: member.name,
+              givenName,
+              familyName,
+              jobTitle: member.role,
+              description: member.bio,
+              url: `${siteUrl}/team/#${slug}`,
+              ...(member.photo
+                ? { image: `${siteUrl}${member.photo}` }
+                : {}),
+              knowsAbout: member.tags,
+              ...(member.instagram ? { sameAs: [member.instagram] } : {}),
+              worksFor: {
+                "@type": "Organization",
+                name: "KLYVEN",
+                url: siteUrl,
+              },
+            },
+          };
+        }),
+      },
     },
-  })),
+  ],
 };
 
 export default function TeamPage() {

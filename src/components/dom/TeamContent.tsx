@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { BELIEFS, type TeamMember } from "@/lib/team";
@@ -21,31 +26,38 @@ const NAV = [
   { label: "Contact", href: "/contact/" },
 ];
 
-const MARQUEE = [
-  "Engineers",
-  "Designers",
-  "Researchers",
-  "Product thinkers",
-  "Open-source builders",
-];
-
 function portraitNumber(index: number) {
   return String(index + 1).padStart(2, "0");
+}
+
+function splitName(name: string) {
+  const parts = name.split(" ");
+  const last = parts.pop() ?? "";
+  return { first: parts.join(" "), last };
+}
+
+function slugify(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 }
 
 function TeamPortrait({
   member,
   index,
+  hidePill = false,
 }: {
   member: TeamMember;
   index: number;
+  hidePill?: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const num = portraitNumber(index);
 
   return (
-    <div className={`tm-media tm-media--${member.accent}`}>
+    <div className={`tm-media tm-media--${member.accent}${hidePill ? " tm2-media--clean" : ""}`}>
       <div className="tm-monogram" aria-hidden="true">
         <span className="tm-mono-ring" />
         <span className="tm-mono-ring tm-mono-ring--two" />
@@ -63,60 +75,65 @@ function TeamPortrait({
           src={member.photo}
           alt={`${member.name}, ${member.role} at KLYVEN`}
           className={`tm-photo${loaded ? " is-loaded" : ""}`}
-          loading="lazy"
+          loading={index < 2 ? "eager" : "lazy"}
           decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
         />
       )}
 
-      <span className="tm-media-pill">{member.role.split(" · ")[0]}</span>
+      {!hidePill && (
+        <span className="tm-media-pill">{member.role.split(" · ")[0]}</span>
+      )}
     </div>
   );
 }
 
-function TeamCard({ member, index }: { member: TeamMember; index: number }) {
-  const parts = member.name.split(" ");
-  const last = parts.pop() ?? "";
-  const first = parts.join(" ");
-  const compact = !member.featured;
-  const offset = member.featured && index % 2 === 1;
+function TimelineMember({
+  member,
+  index,
+  side,
+}: {
+  member: TeamMember;
+  index: number;
+  side: "left" | "right";
+}) {
+  const { first, last } = splitName(member.name);
 
   return (
-    <motion.article
-      className={`tm-card${compact ? " tm-card--compact" : ""}${
-        offset ? " tm-card--offset" : ""
-      }`}
-      initial={{ opacity: 0, y: 42 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
-      transition={{ duration: 0.9, ease: EASE, delay: (index % 2) * 0.12 }}
-      onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
-      onMouseLeave={() => useStore.getState().setCursorVariant("default")}
+    <article
+      id={slugify(member.name)}
+      className={`tm2-member tm2-member--${side}`}
     >
-      <div className="tm-card-meta">
-        <span>
+      <motion.div
+        className="tm2-member-photo"
+        initial={{ opacity: 0, clipPath: "inset(100% 0% 0% 0%)" }}
+        whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.95, ease: EASE }}
+        onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
+        onMouseLeave={() => useStore.getState().setCursorVariant("default")}
+      >
+        <TeamPortrait member={member} index={index} />
+      </motion.div>
+
+      <motion.div
+        className="tm2-member-copy"
+        initial={{ opacity: 0, x: side === "left" ? -28 : 28 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.85, ease: EASE, delay: 0.12 }}
+      >
+        <span className="tm2-member-index">
           ({portraitNumber(index)}) — {member.role.split(" · ")[0]}
         </span>
-        <span>KLYVEN / TEAM</span>
-      </div>
-
-      <TeamPortrait member={member} index={index} />
-
-      <div className="tm-card-body">
-        <div className="tm-card-heading">
-          <h3>
-            {first} <em>{last}</em>
-          </h3>
-          <span className="tm-card-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </div>
-        <p className="tm-card-role">{member.role}</p>
-        <p className="tm-card-bio">{member.bio}</p>
-
-        <div className="tm-card-foot">
-          <div className="tm-card-tags">
+        <h3>
+          {first} <em>{last}</em>
+        </h3>
+        <span className="tm2-member-role">{member.role}</span>
+        <p>{member.bio}</p>
+        <div className="tm2-member-foot">
+          <div className="tm2-member-tags">
             {member.tags.map((tag) => (
               <span key={tag}>{tag}</span>
             ))}
@@ -132,216 +149,321 @@ function TeamCard({ member, index }: { member: TeamMember; index: number }) {
             </a>
           )}
         </div>
-      </div>
-    </motion.article>
+      </motion.div>
+
+      <motion.span
+        className="tm2-member-node"
+        aria-hidden="true"
+        initial={{ scale: 0, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.5, ease: EASE }}
+      >
+        <i />
+      </motion.span>
+    </article>
   );
 }
 
 export function TeamContent({ members }: { members: TeamMember[] }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const featured = members.filter((member) => member.featured);
+  const founders = (featured.length ? featured : members).slice(0, 2);
+  const founderNames = new Set(founders.map((member) => member.name));
+  const others = members.filter((member) => !founderNames.has(member.name));
+
+  const { scrollY, scrollYProgress } = useScroll();
+  const { scrollYProgress: stageProgress } = useScroll({
+    target: stageRef,
+    offset: ["start start", "end end"],
+  });
+  // Re-wrap so Framer Motion drives this via JS instead of native ViewTimeline
+  // WAAPI animations, which clip opacity keyframes outside the mapped range.
+  const stage = useTransform(stageProgress, (value) => value);
+  const { scrollYProgress: timelineProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 72%", "end 82%"],
+  });
+
+  // Header wordmark: KLYVEN slides out and TEAM slides in as the page scrolls.
+  const wordProgress = useTransform(scrollY, [40, 360], [0, 1]);
+  const klyvenY = useTransform(wordProgress, [0, 1], [0, -36]);
+  const klyvenOpacity = useTransform(wordProgress, [0, 0.55], [1, 0]);
+  const klyvenScale = useTransform(wordProgress, [0, 1], [1, 0.88]);
+  const teamY = useTransform(wordProgress, [0, 1], [36, 0]);
+  const teamOpacity = useTransform(wordProgress, [0.35, 1], [0, 1]);
+  const teamScale = useTransform(wordProgress, [0, 1], [0.88, 1]);
+
+  // Founder scroll stage.
+  const leftX = useTransform(stage, [0, 0.5], ["2.5%", "0%"]);
+  const rightX = useTransform(stage, [0, 0.5], ["-2.5%", "0%"]);
+  const leftRotate = useTransform(stage, [0, 0.5], [2.6, -1.6]);
+  const rightRotate = useTransform(stage, [0, 0.5], [-2.6, 1.6]);
+  const photoScale = useTransform(stage, [0, 0.5], [1.03, 1]);
+  const ghostX = useTransform(stage, [0, 1], [60, -60]);
+  const lineScale = useTransform(stage, [0.3, 0.62], [0, 1]);
+  const stemScale = useTransform(stage, [0.68, 0.96], [0, 1]);
+  const pinScale = useTransform(stage, [0.54, 0.66], [0, 1]);
+  const infoOpacity = useTransform(stage, [0.5, 0.7], [0, 1]);
+  const infoY = useTransform(stage, [0.5, 0.7], [18, 0]);
+  const cueOpacity = useTransform(stage, [0, 0.14], [1, 0]);
+
+  const lineStyle = reduceMotion ? { scaleX: 1 } : { scaleX: lineScale };
+  const stemStyle = reduceMotion ? { scaleY: 1 } : { scaleY: stemScale };
+  const dotStyle = reduceMotion
+    ? { opacity: 1, scale: 1 }
+    : { opacity: pinScale, scale: pinScale };
+  const infoStyle = reduceMotion
+    ? { opacity: 1, y: 0 }
+    : { opacity: infoOpacity, y: infoY };
+
   return (
-    <div id="top" className="tm-page">
-      <header className="tm-header">
-        <div className="tm-wrap tm-header-inner">
+    <div id="top" className="tm-page tm2-page">
+      <header className="tm2-header">
+        <div className="tm2-header-inner">
           <Link
             href="/"
-            className="tm-brand"
-            aria-label="KLYVEN home"
-            onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
-            onMouseLeave={() => useStore.getState().setCursorVariant("default")}
+            className="tm2-head-link tm2-head-home"
+            aria-label="Back to KLYVEN home"
           >
-            KLYVEN<span>®</span>
+            <span aria-hidden="true">←</span> Home
           </Link>
 
-          <nav className="tm-nav" aria-label="Team page navigation">
-            {NAV.map((item) => (
-              <Link key={item.label} href={item.href}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="tm2-wordmark" aria-label="KLYVEN — Team">
+            <motion.span
+              className="tm2-word tm2-word--klyven"
+              style={
+                reduceMotion
+                  ? undefined
+                  : {
+                      y: klyvenY,
+                      opacity: klyvenOpacity,
+                      scale: klyvenScale,
+                    }
+              }
+            >
+              KLYVEN
+            </motion.span>
+            <motion.span
+              className="tm2-word tm2-word--team"
+              style={
+                reduceMotion
+                  ? undefined
+                  : { y: teamY, opacity: teamOpacity, scale: teamScale }
+              }
+            >
+              TEAM
+            </motion.span>
+          </div>
 
-          <Link href="/contact/" className="tm-header-cta">
-            Start a project <span aria-hidden="true">↗</span>
+          <Link href="/contact/" className="tm2-head-cta">
+            Let&apos;s talk <span aria-hidden="true">↗</span>
           </Link>
         </div>
+        <motion.span
+          className="tm2-progress"
+          style={reduceMotion ? undefined : { scaleX: scrollYProgress }}
+          aria-hidden="true"
+        />
       </header>
 
       <main>
-        {/* Editorial hero */}
-        <section className="tm-hero">
-          <div className="tm-hero-grid-lines" aria-hidden="true" />
-          <div className="tm-wrap tm-hero-inner">
-            <div className="tm-hero-top">
-              <motion.span
-                className="tm-kicker"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: EASE }}
-              >
-                <i aria-hidden="true" /> The people · Est. 2026
-              </motion.span>
+        <h1 className="tm2-sr-only">
+          KLYVEN Team —{" "}
+          {members.map((member) => `${member.name}, ${member.role}`).join("; ")}
+        </h1>
 
+        {/* Pinned founder stage */}
+        <section ref={stageRef} className="tm2-stage">
+          <div className="tm2-stage-sticky">
+            <div className="tm2-ghost-wrap" aria-hidden="true">
               <motion.div
-                className="tm-badge"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
-                aria-hidden="true"
+                className="tm2-ghost"
+                style={reduceMotion ? undefined : { x: ghostX }}
               >
-                <svg viewBox="0 0 120 120" className="tm-badge-svg">
-                  <defs>
-                    <path
-                      id="tm-badge-circle"
-                      d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"
-                    />
-                  </defs>
-                  <text>
-                    <textPath href="#tm-badge-circle" startOffset="0%">
-                      KLYVEN • PEOPLE • BUILDERS • 2026 •
-                    </textPath>
-                  </text>
-                </svg>
-                <span className="tm-badge-core">✳</span>
+                People
               </motion.div>
             </div>
 
-            <h1 className="tm-hero-title">
-              <motion.span
-                className="tm-hero-line"
-                initial={{ opacity: 0, y: 70 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.95, ease: EASE, delay: 0.1 }}
-              >
-                The people
-              </motion.span>
-              <motion.span
-                className="tm-hero-line tm-hero-line--serif"
-                initial={{ opacity: 0, y: 70 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.95, ease: EASE, delay: 0.22 }}
-              >
-                behind
-              </motion.span>
-              <motion.span
-                className="tm-hero-line"
-                initial={{ opacity: 0, y: 70 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.95, ease: EASE, delay: 0.34 }}
-              >
-                KLYVEN<span className="tm-hero-dot">.</span>
-              </motion.span>
-            </h1>
+            <motion.div
+              className="tm2-stage-top"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: EASE }}
+            >
+              <span className="tm-kicker">
+                <i aria-hidden="true" /> The people behind KLYVEN — Est.
+                2026
+              </span>
+            </motion.div>
 
-            <div className="tm-hero-bottom">
-              <motion.div
-                className="tm-hero-copy"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-              >
-                <p>
-                  We&apos;re a small, independent software company building
-                  AI-native products, open-source tools, and software people
-                  actually use. No layers, no theatre — just people who like
-                  making things work beautifully.
-                </p>
-                <a href="#team" className="tm-scroll-link">
-                  Meet the team <span aria-hidden="true">↓</span>
-                </a>
-              </motion.div>
+            <div className="tm2-duo-grid">
+              {founders.map((member, i) => (
+                <motion.div
+                  key={member.name}
+                  className={`tm2-photo-cell tm2-photo-cell--${
+                    i === 0 ? "left" : "right"
+                  }`}
+                  initial={{ opacity: 0, y: 44 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.95,
+                    ease: EASE,
+                    delay: 0.15 + i * 0.12,
+                  }}
+                >
+                  <motion.div
+                    className="tm2-photo-inner"
+                    style={
+                      reduceMotion
+                        ? { rotate: i === 0 ? -1.6 : 1.6 }
+                        : {
+                            x: i === 0 ? leftX : rightX,
+                            rotate: i === 0 ? leftRotate : rightRotate,
+                            scale: photoScale,
+                          }
+                    }
+                    onMouseEnter={() =>
+                      useStore.getState().setCursorVariant("hover")
+                    }
+                    onMouseLeave={() =>
+                      useStore.getState().setCursorVariant("default")
+                    }
+                  >
+                    <TeamPortrait member={member} index={i} hidePill />
+                  </motion.div>
+                </motion.div>
+              ))}
 
-              <motion.div
-                className="tm-hero-facts"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
-              >
-                <div>
-                  <span>Founded</span>
-                  <strong>2026</strong>
-                </div>
-                <div>
-                  <span>Team</span>
-                  <strong>Small &amp; growing</strong>
-                </div>
-                <div>
-                  <span>Mode</span>
-                  <strong>Build in the open</strong>
-                </div>
-              </motion.div>
+              <div className="tm2-line-row" aria-hidden="true">
+                <motion.span className="tm2-hline" style={lineStyle} />
+                <motion.span
+                  className="tm2-dot tm2-dot--left"
+                  style={dotStyle}
+                />
+                <motion.span
+                  className="tm2-dot tm2-dot--right"
+                  style={dotStyle}
+                />
+                <motion.span
+                  className="tm2-dot tm2-dot--center"
+                  style={dotStyle}
+                />
+                <motion.span className="tm2-line-label" style={dotStyle}>
+                  Founders
+                </motion.span>
+                <motion.span className="tm2-vline" style={stemStyle} />
+              </div>
+
+              {founders.map((member, i) => {
+                const { first, last } = splitName(member.name);
+                return (
+                  <motion.div
+                    key={`${member.name}-info`}
+                    id={slugify(member.name)}
+                    className={`tm2-info-cell tm2-info-cell--${
+                      i === 0 ? "left" : "right"
+                    }`}
+                    style={infoStyle}
+                  >
+                    <span className="tm2-role-tag">
+                      <i aria-hidden="true" />{" "}
+                      {member.role.split(" · ")[0]}
+                    </span>
+                    <h2>
+                      {first} <em>{last}</em>
+                    </h2>
+                    <p className="tm2-founder-role">{member.role}</p>
+                    <p className="tm2-founder-bio">{member.bio}</p>
+                    {member.instagram && (
+                      <a
+                        href={member.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tm-card-link"
+                      >
+                        {member.instagramHandle}{" "}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </motion.div>
+                );
+              })}
             </div>
+
+            <motion.div
+              className="tm2-scroll-cue"
+              style={reduceMotion ? undefined : { opacity: cueOpacity }}
+              aria-hidden="true"
+            >
+              Scroll to meet the team <span>↓</span>
+            </motion.div>
           </div>
         </section>
 
-        {/* Marquee strip */}
-        <div className="tm-marquee" aria-hidden="true">
-          <div className="tm-marquee-track">
-            {[0, 1].map((copy) => (
-              <div className="tm-marquee-group" key={copy}>
-                {MARQUEE.map((item) => (
-                  <span key={`${copy}-${item}`}>
-                    {item} <i>✦</i>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Team roster */}
-        <section id="team" className="tm-team">
+        {/* Roster timeline */}
+        <section className="tm2-roster-sec">
           <div className="tm-wrap">
-            <div className="tm-section-head">
+            <div className="tm2-roster-head">
               <motion.span className="tm-kicker" {...reveal}>
-                <i aria-hidden="true" /> (01) — The team
+                <i aria-hidden="true" /> (02) — The roster
               </motion.span>
-              <div className="tm-section-head-row">
-                <motion.h2
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.85, ease: EASE }}
-                >
-                  The people <em>building it.</em>
-                </motion.h2>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.85, ease: EASE, delay: 0.1 }}
-                >
-                  The founders behind KLYVEN — and the team growing around
-                  them. Every name, face, and story lives right here.
-                </motion.p>
-              </div>
+              <motion.h2
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.85, ease: EASE }}
+              >
+                More of the <em>people.</em>
+              </motion.h2>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.85, ease: EASE, delay: 0.1 }}
+              >
+                Every name, face, and story lives here. As the line continues,
+                so does the team.
+              </motion.p>
             </div>
 
-            <div className="tm-grid">
-              {members.map((member, index) => (
-                <TeamCard key={member.name} member={member} index={index} />
+            <div className="tm2-timeline" ref={timelineRef}>
+              <span className="tm2-timeline-rail" aria-hidden="true">
+                <motion.span
+                  className="tm2-timeline-fill"
+                  style={
+                    reduceMotion ? { scaleY: 1 } : { scaleY: timelineProgress }
+                  }
+                />
+              </span>
+
+              {others.map((member, i) => (
+                <TimelineMember
+                  key={member.name}
+                  member={member}
+                  index={i + founders.length}
+                  side={i % 2 === 0 ? "left" : "right"}
+                />
               ))}
-            </div>
 
-            <motion.div className="tm-growing" {...reveal}>
-              <div>
-                <span className="tm-kicker">
-                  <i aria-hidden="true" /> Growing the team
+              <motion.div
+                className="tm2-timeline-end"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.8, ease: EASE }}
+              >
+                <span className="tm2-end-node" aria-hidden="true">
+                  +
                 </span>
-                <h3>
-                  Good people make <em>good things.</em>
-                </h3>
-              </div>
-              <div className="tm-growing-right">
                 <p>
-                  We&apos;re a small team with big plans. If you care about
-                  craft and want to be part of what comes next, we&apos;d love
-                  to hear from you.
+                  <span>Next up</span> More faces joining soon.
                 </p>
-                <Link href="/contact/" className="tm-text-link">
-                  Introduce yourself <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
         </section>
 
@@ -350,7 +472,7 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
           <div className="tm-wrap">
             <div className="tm-section-head tm-section-head--light">
               <motion.span className="tm-kicker tm-kicker--light" {...reveal}>
-                <i aria-hidden="true" /> (02) — How we think
+                <i aria-hidden="true" /> (03) — How we think
               </motion.span>
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}
@@ -384,14 +506,14 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
           </div>
         </section>
 
-        {/* Join CTA */}
+        {/* Contact CTA */}
         <section className="tm-cta">
           <span className="tm-cta-asterisk" aria-hidden="true">
             ✳
           </span>
           <div className="tm-wrap tm-cta-inner">
             <motion.span className="tm-kicker" {...reveal}>
-              <i aria-hidden="true" /> (03) — Get in touch
+              <i aria-hidden="true" /> (04) — Get in touch
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 36 }}
@@ -421,7 +543,7 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
               <Link href="/contact/" className="tm-btn tm-btn--ink">
                 Start the conversation <span aria-hidden="true">↗</span>
               </Link>
-              <Link href="/#join" className="tm-btn tm-btn--ghost">
+              <Link href="/#products" className="tm-btn tm-btn--ghost">
                 See what we&apos;re building
               </Link>
             </motion.div>
