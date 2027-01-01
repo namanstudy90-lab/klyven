@@ -8,7 +8,7 @@ KLYVEN is a software company founded in 2026 by Naman Sharma and Ayush Mishra. I
 
 - Founded: 2026
 - Founders: Naman Sharma, Ayush Mishra
-- Team: Naman Sharma, Ayush Mishra, Alina Farooqui (HR), Raunak Kesarwani (Hardware & AI Creativity)
+- Team: Naman Sharma, Ayush Mishra, Vinayak Pandey (Marketing Leader, core team), Alina Farooqui (HR, core team), Kritarth Kesarwani (Marketing Advisor & Creative Head, core team), Raunak Kesarwani (Hardware & AI Creativity)
 - Model: free and open-source tools + premium commercial products
 - Website: https://klyven.qzz.io
 - Contact: Klyven4UU@gmail.com
