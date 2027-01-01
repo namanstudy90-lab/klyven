@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import {
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import Link from "next/link";
@@ -60,7 +61,6 @@ function PortraitCard({
   index: number;
   variant?: "founder" | "roster";
 }) {
-  const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const num = portraitNumber(index);
 
@@ -86,10 +86,9 @@ function PortraitCard({
           <img
             src={member.photo}
             alt={`${member.name}, ${member.role} at KLYVEN`}
-            className={`tp-photo${loaded ? " is-loaded" : ""}`}
-            loading={index < 2 ? "eager" : "lazy"}
+            className="tp-photo"
+            loading="eager"
             decoding="async"
-            onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
           />
         )}
@@ -102,6 +101,51 @@ function PortraitCard({
         </span>
       </div>
     </div>
+  );
+}
+
+function TiltCard({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+  const rotateX = useSpring(0, { stiffness: 190, damping: 18, mass: 0.5 });
+  const rotateY = useSpring(0, { stiffness: 190, damping: 18, mass: 0.5 });
+
+  return (
+    <motion.div
+      className={className}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 1100,
+        transformStyle: "preserve-3d",
+      }}
+      onMouseMove={
+        reduceMotion
+          ? undefined
+          : (event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+              const px = (event.clientX - rect.left) / rect.width - 0.5;
+              const py = (event.clientY - rect.top) / rect.height - 0.5;
+              rotateY.set(px * 16);
+              rotateX.set(-py * 14);
+            }
+      }
+      onMouseLeave={
+        reduceMotion
+          ? undefined
+          : () => {
+              rotateX.set(0);
+              rotateY.set(0);
+            }
+      }
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -119,8 +163,12 @@ function TimelineMember({
   return (
     <article
       id={slugify(member.name)}
-      className={`tp-member tp-member--${side}`}
+      className={`tp-member tp-member--${side} tp-member--${member.accent}`}
     >
+      <span className="tp-member-watermark" aria-hidden="true">
+        {portraitNumber(index)}
+      </span>
+
       <motion.div
         className="tp-member-media"
         style={{ transformPerspective: 1200 }}
@@ -135,7 +183,13 @@ function TimelineMember({
         onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
         onMouseLeave={() => useStore.getState().setCursorVariant("default")}
       >
-        <PortraitCard member={member} index={index} variant="roster" />
+        <TiltCard className="tp-member-tilt">
+          <span className="tp-member-ring tp-member-ring--one" aria-hidden="true" />
+          <span className="tp-member-ring tp-member-ring--two" aria-hidden="true" />
+          <div className="tp-member-float">
+            <PortraitCard member={member} index={index} variant="roster" />
+          </div>
+        </TiltCard>
       </motion.div>
 
       <motion.div
