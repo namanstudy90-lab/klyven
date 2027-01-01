@@ -39,6 +39,15 @@ export const TEAM: TeamMember[] = [
     instagram: "https://www.instagram.com/ayush.mishra7532",
     instagramHandle: "@ayush.mishra7532",
   },
+  {
+    name: "Alina Farooqui",
+    role: "HR",
+    initials: "AF",
+    photo: "/team/alina-farooqui.jpg",
+    bio: "Alina handles human resources at KLYVEN, supporting the people and culture behind the team.",
+    tags: ["Human resources", "People operations"],
+    accent: "coral",
+  },
 ];
 
 export const BELIEFS = [

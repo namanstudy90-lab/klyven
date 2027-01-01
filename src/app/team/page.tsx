@@ -24,9 +24,15 @@ const titleNames =
   teamNames.length > 1
     ? `${teamNames.slice(0, -1).join(", ")} & ${teamNames[teamNames.length - 1]}`
     : teamNames[0];
+const founders = teamWithPhotos.filter((member) => member.featured);
+const otherMembers = teamWithPhotos.filter((member) => !member.featured);
+const founderNames = founders.map((member) => member.name);
+const founderLabel = founderNames.length > 1 ? "co-founders" : "founder";
+const otherMembersLabel = otherMembers
+  .map((member) => `${member.name} (${member.role.split(" · ")[0]})`)
+  .join(", ");
 const pageTitle = `KLYVEN Team — ${titleNames}`;
-const founderLabel = teamNames.length > 1 ? "co-founders" : "founder";
-const pageDescription = `KLYVEN team page — meet ${founderLabel} ${titleNames}, plus the people building AI-native products, open-source tools, and software people actually use.`;
+const pageDescription = `KLYVEN team page — meet ${founderLabel} ${founderNames.join(" & ")}${otherMembersLabel ? `, ${otherMembersLabel}` : ""}, plus the people building AI-native products, open-source tools, and software people actually use.`;
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -38,6 +44,7 @@ export const metadata: Metadata = {
     "KLYVEN co-founders",
     ...teamNames,
     ...teamNames.map((name) => `${name} KLYVEN`),
+    ...otherMembers.map((member) => `${member.name} ${member.role}`),
   ],
   alternates: {
     canonical: `${siteUrl}/team/`,
