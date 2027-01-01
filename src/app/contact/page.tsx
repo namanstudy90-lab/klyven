@@ -4,18 +4,43 @@ import { ContactContent } from "@/components/dom/ContactContent";
 
 const siteUrl = "https://klyven.qzz.io";
 
+const contactTitle = "Contact KLYVEN — Get in Touch";
+const contactDescription =
+  "Get in touch with KLYVEN. Email Klyven4UU@gmail.com or reach us on Instagram at @klyvenofficial and @naman.infinity.";
+
 export const metadata: Metadata = {
-  title: "Contact KLYVEN",
-  description:
-    "Get in touch with KLYVEN. Email us at Klyven4UU@gmail.com or reach us on Instagram at @klyvenofficial and @naman.infinity.",
+  title: { absolute: contactTitle },
+  description: contactDescription,
+  keywords: [
+    "Contact KLYVEN",
+    "KLYVEN email",
+    "KLYVEN Instagram",
+    "KLYVEN support",
+    "work with KLYVEN",
+  ],
   alternates: {
     canonical: `${siteUrl}/contact/`,
   },
   openGraph: {
-    title: "Contact KLYVEN",
-    description: "Connect with KLYVEN on Instagram.",
+    title: contactTitle,
+    description: contactDescription,
     url: `${siteUrl}/contact/`,
+    siteName: "KLYVEN",
     type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "KLYVEN — Engineering Tomorrow",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: contactTitle,
+    description: contactDescription,
+    images: ["/og.png"],
   },
 };
 

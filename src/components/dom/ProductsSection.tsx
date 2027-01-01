@@ -69,7 +69,7 @@ export function ProductsSection() {
                 <p className="k-body max-w-2xl">{product.description}</p>
               </div>
               {product.name === "ClassSync" ? (
-                <Link
+                <a
                   href="/classsync/"
                   className="k-button shrink-0 text-center"
                   style={{
@@ -79,7 +79,7 @@ export function ProductsSection() {
                   }}
                 >
                   Explore ClassSync
-                </Link>
+                </a>
               ) : product.status === "free" ? (
                 <a
                   href="https://github.com/klyven"
@@ -96,7 +96,7 @@ export function ProductsSection() {
                 </a>
               ) : (
                 <Link
-                  href="/contact"
+                  href="/contact/"
                   className="k-button shrink-0 text-center"
                   style={{
                     background: `${product.color}12`,

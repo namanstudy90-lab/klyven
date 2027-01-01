@@ -28,20 +28,18 @@ const founders = teamWithPhotos.filter((member) => member.featured);
 const otherMembers = teamWithPhotos.filter((member) => !member.featured);
 const founderNames = founders.map((member) => member.name);
 const founderLabel = founderNames.length > 1 ? "co-founders" : "founder";
-const otherMembersLabel = otherMembers
-  .map((member) => `${member.name} (${member.role.split(" · ")[0]})`)
-  .join(", ");
 const pageTitle = `KLYVEN Team — ${titleNames}`;
-const pageDescription = `KLYVEN team page — meet ${founderLabel} ${founderNames.join(" & ")}${otherMembersLabel ? `, ${otherMembersLabel}` : ""}, plus the people building AI-native products, open-source tools, and software people actually use.`;
+const pageDescription = `Meet the KLYVEN team — ${founderLabel} ${founderNames.join(" & ")}, plus ${otherMembers.map((member) => member.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: { absolute: pageTitle },
   description: pageDescription,
   keywords: [
     "KLYVEN team",
     "KLYVEN team page",
     "KLYVEN founders",
     "KLYVEN co-founders",
+    "KLYVEN core team",
     ...teamNames,
     ...teamNames.map((name) => `${name} KLYVEN`),
     ...otherMembers.map((member) => `${member.name} ${member.role}`),
@@ -50,15 +48,25 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/team/`,
   },
   openGraph: {
-    title: `${pageTitle} | KLYVEN`,
+    title: pageTitle,
     description: pageDescription,
     url: `${siteUrl}/team/`,
+    siteName: "KLYVEN",
     type: "profile",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "KLYVEN — Engineering Tomorrow",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${pageTitle} | KLYVEN`,
+    title: pageTitle,
     description: pageDescription,
+    images: ["/og.png"],
   },
 };
 
@@ -82,11 +90,13 @@ const teamLd = {
       description: pageDescription,
       isPartOf: {
         "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
         name: "KLYVEN",
         url: siteUrl,
       },
       about: {
         "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
         name: "KLYVEN",
         url: siteUrl,
       },
@@ -121,6 +131,7 @@ const teamLd = {
               ...(member.instagram ? { sameAs: [member.instagram] } : {}),
               worksFor: {
                 "@type": "Organization",
+                "@id": `${siteUrl}/#organization`,
                 name: "KLYVEN",
                 url: siteUrl,
               },

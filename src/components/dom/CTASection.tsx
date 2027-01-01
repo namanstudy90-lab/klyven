@@ -24,7 +24,7 @@ export function CTASection() {
           </p>
           <div className="mx-auto mt-10 flex max-w-md flex-col gap-4 sm:flex-row">
             <Link
-              href="/contact"
+              href="/contact/"
               className="k-button flex-1 text-white"
               style={{
                 background: "linear-gradient(135deg, rgba(0,212,255,0.2), rgba(123,47,247,0.2))",
@@ -46,7 +46,7 @@ export function CTASection() {
               Get Started Free
             </Link>
             <Link
-              href="/contact"
+              href="/contact/"
               className="k-button flex-1 text-blue-100/75"
               style={{
                 background: "rgba(255,255,255,0.04)",

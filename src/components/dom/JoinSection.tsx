@@ -33,7 +33,7 @@ export function JoinSection() {
               code and think beyond the horizon, come build with us.
             </p>
             <Link
-              href="/contact"
+              href="/contact/"
               className="k-button mt-8 text-blue-100/80"
               style={{
                 background: "rgba(0, 212, 255, 0.1)",
@@ -62,7 +62,7 @@ export function JoinSection() {
             {JOIN_ROLES.map((role, i) => (
               <Link
                 key={role}
-                href="/contact"
+                href="/contact/"
                 className="klyven-card block rounded-2xl px-8 py-6 md:px-10 md:py-7"
                 style={{
                   transform: isInView ? "translateX(0)" : "translateX(20px)",

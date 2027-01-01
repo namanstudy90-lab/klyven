@@ -8,10 +8,10 @@ import { useStore } from "@/lib/store";
 const NAV = [
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/#products" },
-  { label: "ClassSync", href: "/classsync" },
-  { label: "About", href: "/about" },
-  { label: "Team", href: "/team" },
-  { label: "Contact", href: "/contact" },
+  { label: "ClassSync", href: "/classsync/" },
+  { label: "About", href: "/about/" },
+  { label: "Team", href: "/team/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 export function PageShell({ children }: { children: React.ReactNode }) {
@@ -51,15 +51,39 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 
           <nav className="hidden md:flex items-center gap-6">
             {NAV.map((item) => {
-              const active = item.href.startsWith("/") && pathname === item.href.split("#")[0];
+              const active =
+                item.href.startsWith("/") &&
+                pathname.replace(/\/$/, "") ===
+                  item.href.split("#")[0].replace(/\/$/, "");
+              const className =
+                "text-[11px] tracking-[0.2em] uppercase transition-all duration-300";
+              const style = {
+                color: active ? "#00d4ff" : "rgba(200, 220, 255, 0.6)",
+              };
+              if (item.href.startsWith("/classsync")) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className={className}
+                    style={style}
+                    onMouseEnter={() =>
+                      useStore.getState().setCursorVariant("hover")
+                    }
+                    onMouseLeave={() =>
+                      useStore.getState().setCursorVariant("default")
+                    }
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
               return (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="text-[11px] tracking-[0.2em] uppercase transition-all duration-300"
-                  style={{
-                    color: active ? "#00d4ff" : "rgba(200, 220, 255, 0.6)",
-                  }}
+                  className={className}
+                  style={style}
                   onMouseEnter={() => useStore.getState().setCursorVariant("hover")}
                   onMouseLeave={() => useStore.getState().setCursorVariant("default")}
                 >
@@ -103,17 +127,29 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           }}
         >
           <div className="px-6 py-4 flex flex-col gap-4">
-            {NAV.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:text-cyan-400"
-                style={{ color: "rgba(200, 220, 255, 0.8)" }}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV.map((item) =>
+              item.href.startsWith("/classsync") ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:text-cyan-400"
+                  style={{ color: "rgba(200, 220, 255, 0.8)" }}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:text-cyan-400"
+                  style={{ color: "rgba(200, 220, 255, 0.8)" }}
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </div>
         </div>
       </header>
@@ -135,7 +171,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           </Link>
           <div className="flex flex-wrap justify-center gap-6">
             {NAV.map((item) => (
-              <Link
+              <a
                 key={item.label}
                 href={item.href}
                 className="text-[10px] tracking-[0.2em] uppercase transition-all duration-300"
@@ -144,7 +180,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
                 onMouseLeave={() => useStore.getState().setCursorVariant("default")}
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </div>
           <p className="text-[10px] tracking-[0.2em] uppercase" style={{ color: "rgba(200, 220, 255, 0.3)" }}>

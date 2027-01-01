@@ -51,9 +51,9 @@ export function AboutSection() {
               </h2>
               <p className="k-body mt-6 max-w-xl">
                 KLYVEN is an AI software company founded by{" "}
-                <a href="/team" className="text-cyan-300 transition-colors hover:text-white">Naman Sharma</a>{" "}
+                <a href="/team/" className="text-cyan-300 transition-colors hover:text-white">Naman Sharma</a>{" "}
                 and{" "}
-                <a href="/team" className="text-cyan-300 transition-colors hover:text-white">Ayush Mishra</a>.
+                <a href="/team/" className="text-cyan-300 transition-colors hover:text-white">Ayush Mishra</a>.
                 We turn ambitious ideas into products people can actually use.
               </p>
             </div>

@@ -83,11 +83,11 @@ export function AboutContent() {
           className="k-body mt-8 max-w-3xl"
         >
           KLYVEN was founded by{" "}
-          <Link href="/team" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300">
+          <Link href="/team/" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300">
             Naman Sharma
           </Link>{" "}
           and{" "}
-          <Link href="/team" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300">
+          <Link href="/team/" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300">
             Ayush Mishra
           </Link>{" "}
           in 2026 with a simple conviction: that the next generation of software
@@ -167,11 +167,62 @@ export function AboutContent() {
           As a parent company, KLYVEN builds and ships real products — and
           publishes the research behind them, in the open. We&apos;re always glad
           to connect with people who share that ambition.{" "}
-          <Link href="/contact" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300">
+          <Link href="/contact/" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300">
             Get in touch
           </Link>{" "}
           to be part of what&apos;s next.
         </motion.p>
+
+        <div className="mt-20" id="faq">
+          <span className="k-eyebrow" style={{ color: "rgba(0, 212, 255, 0.7)" }}>
+            FAQ
+          </span>
+          <h2 className="k-heading mt-4">
+            Questions, <span className="k-shimmer-text k-shimmer-violet">answered.</span>
+          </h2>
+
+          <div className="mt-10 space-y-4">
+            {[
+              {
+                q: "What is KLYVEN?",
+                a: "KLYVEN is an AI software company founded in 2026 by Naman Sharma and Ayush Mishra. It builds ClassSync, Nexcarto, Pikoo OS, and open-source developer tools, and publishes its research in the open.",
+              },
+              {
+                q: "Who founded KLYVEN?",
+                a: "KLYVEN was founded by Naman Sharma (Co-Founder · Vision & Systems) and Ayush Mishra (Co-Founder · Products & Experience). The wider team includes Vinayak Pandey, Alina Farooqui, Kritarth Kesarwani, and Raunak Kesarwani.",
+              },
+              {
+                q: "What products does KLYVEN build?",
+                a: "ClassSync — AI lesson-continuity software for schools; Nexcarto — a local delivery platform; Pikoo OS — a personal AI operating system; and Klyven Tools — free, MIT-licensed open-source tools.",
+              },
+              {
+                q: "Is KLYVEN open source?",
+                a: "KLYVEN balances open and commercial work. Klyven Tools, libraries, and frameworks are free and open source under MIT, while Nexcarto and Pikoo OS are commercial — the revenue keeps the open-source work sustainable.",
+              },
+              {
+                q: "How can I contact KLYVEN?",
+                a: "Email Klyven4UU@gmail.com, message @klyvenofficial on Instagram, or use the contact page.",
+              },
+            ].map((item) => (
+              <details
+                key={item.q}
+                className="klyven-card group rounded-2xl px-6 py-5 md:px-8"
+                style={{ borderColor: "rgba(0, 212, 255, 0.14)" }}
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-light text-white md:text-lg [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-cyan-300/70 transition-transform duration-300 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="k-body mt-3">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

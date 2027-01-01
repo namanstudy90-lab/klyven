@@ -87,6 +87,8 @@ function PortraitCard({
             src={member.photo}
             alt={`${member.name}, ${member.role} at KLYVEN`}
             className="tp-photo"
+            width={800}
+            height={1000}
             loading="eager"
             decoding="async"
             onError={() => setFailed(true)}
@@ -703,9 +705,9 @@ export function TeamContent({ members }: { members: TeamMember[] }) {
 
           <div className="tp-footer-links">
             {NAV.map((item) => (
-              <Link key={item.label} href={item.href}>
+              <a key={item.label} href={item.href}>
                 {item.label}
-              </Link>
+              </a>
             ))}
             <a href="#top">Back to top ↑</a>
           </div>

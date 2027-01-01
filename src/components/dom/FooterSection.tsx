@@ -10,9 +10,9 @@ const LINKS = [
   { label: "Products", href: "/#products" },
   { label: "Open Source", href: "/#opensource" },
   { label: "Research", href: "/#research" },
-  { label: "About", href: "/about" },
-  { label: "Team", href: "/team" },
-  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about/" },
+  { label: "Team", href: "/team/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 const year = new Date().getFullYear();
