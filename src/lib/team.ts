@@ -48,6 +48,15 @@ export const TEAM: TeamMember[] = [
     tags: ["Human resources", "People operations"],
     accent: "coral",
   },
+  {
+    name: "Raunak Kesarwani",
+    role: "Hardware & AI Creativity",
+    initials: "RK",
+    photo: "/team/raunak-kesarwani.jpg",
+    bio: "Raunak works at the intersection of hardware and AI creativity at KLYVEN, exploring how intelligent software meets physical devices.",
+    tags: ["Hardware", "AI creativity", "Prototyping"],
+    accent: "lime",
+  },
 ];
 
 export const BELIEFS = [
